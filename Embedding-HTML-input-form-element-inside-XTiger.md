@@ -27,8 +27,8 @@ Radio buttons
     </p>
     <xt:component name="t_payment_method">
       <label><xt:use types="input" param="type=radio;name=payment_method;value=credit\ card;checked=true">Credit card</xt:use><br/>
-      <label><xt:use types="input" param="type=radio;name=payment_method;value=debit\ card;checked=true">Debit card</xt:use><br/>
-      <label><xt:use types="input" param="type=radio;name=payment_method;value=money\ card;checked=true">Money order</xt:use>
+      <label><xt:use types="input" param="type=radio;name=payment_method;value=debit\ card">Debit card</xt:use><br/>
+      <label><xt:use types="input" param="type=radio;name=payment_method;value=money\ card">Money order</xt:use>
     </label>
 
 Would generate : 
