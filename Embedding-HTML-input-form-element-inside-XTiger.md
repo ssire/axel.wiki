@@ -33,7 +33,7 @@ Radio buttons
 
 Would generate : 
 
-  <PaymentMethod>credit card</PaymentMethod>
+    <PaymentMethod>credit card</PaymentMethod>
 
 If the form input element are placed inside an xt:repeat element, then we must be careful to isolate them :
 
