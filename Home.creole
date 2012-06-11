@@ -7,7 +7,7 @@ AXEL development plan
 
 ==Planned (but not started)==
 
-* 'datalist' filter; simplified version of suggestion service to suggest options in a 'text' field and narrow the input space to the suggested values, similar to [[http://html5demo.braincracking.org/demo/datalist.php|HTML5 datalist]]
+* 'datalist' filter; simplified version of suggestion service to suggest options in a 'text' field and narrow the input space to the suggested values, similar to [[http://html5demo.braincracking.org/demo/datalist.php]]
 
 ==Done==
 
