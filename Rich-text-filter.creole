@@ -1,0 +1,15 @@
+The 'richtext' filter would apply to the 'content' plugin.
+
+As 'content' plugin handle is contentEditable, to put the selection into bold, italic or underscore is as easy as calling : 
+
+* document.execCommand('bold', false, '')
+* document.execCommand('italic', false, '')
+* document.execCommand('underline', false, '')
+
+The filter would need to :
+
+# install it's menu and hide / show it when the user starts editing
+# convert it's content from HTML to XML when saving (maybe using several dialects as with the 'wiki' filter)
+# convert XML back to HTML form when loading 
+
+For 3. we need to check if <span style="font-weight: bold;"> is universally interpreted correctly when editing it back.
