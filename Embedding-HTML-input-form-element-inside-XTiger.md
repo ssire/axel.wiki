@@ -16,7 +16,7 @@ Would generate :
 
     <Name>entrez votre nom</Name>
     
-Note that we suppose the _input_ plugin would copy the extra `id` attribute to support referencing from the _label_
+Note that we suppose the _input_ plugin would copy the extra `id` attribute to support referencing from the _label_.
 
 Radio buttons
 ---
@@ -34,11 +34,6 @@ Radio buttons
 Would generate : 
 
     <PaymentMethod>credit card</PaymentMethod>
-
-If the form input element are placed inside an xt:repeat element, then we must be careful to isolate them :
-
-* by wrapping each repeated row inside a `<form>` (difficult)
-* by concatenating some unique generated key for each row to the HTML name attribute (this can be done in the init method called from the repeater)
   
 > ### Extension
 >
@@ -48,6 +43,22 @@ If the form input element are placed inside an xt:repeat element, then we must b
 >
 > `<{current tag name} PaymentMethod="credit card">`
 
+Insertion in a xt:repeat element
+---
+
+This introduces several issues :
+
+* the named group of input elements with the same value must be scoped to a repeat row
+* the optional id attribute copied from the xt:use must remain unique
+* the optional for attribute of any label pointing to an id must be aligned with it
+
+For the named group, the init method called to build the input element knows if it is copied from a repeat row by its last parameter. We suggest to extend the repeater API to be able to get the row index of the row beeing copied, and use that number to generate a unique named group.
+
+Here are some suggestions for the id / for attributes replication :
+
+* automatically wrap each repeated row inside a `<form>` (that's costly if it is done out of purpose, which suggest to add a parameter to the xt:repeat element to do so ?), note that it would also solve the named group issue
+* by concatenating some unique generated key for each row to the id attribute (see above : this can be done in the init method called from the repeater), however it does not solve the issue of the alignment of the _for_ attribute
+* bu using a specific syntax like <label for="foo$#">...<xt:use id="foo$#"> where "$#" would be replaced by the row index by the repeater (costly since the repeater has then to test all of its content while copying)
 
 Check boxes
 ---
