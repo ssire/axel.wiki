@@ -3,16 +3,40 @@ Syntax proposition
 
 To embed a generic HTML form `"input"` element within XTiger XML : 
 
-    <xt:use types="input" param="key1=value;key2=value"/>
+    <xt:use types="input" param="type=(text|passowrd|checkbox|radio);[value=someValue];[name=someName];[class=cname]"/>
 
-where _key1_, _key2_ etc. are some normal _input_ HTML parameter
+would generate a view :
+
+    <input [class="cname"] type="text|password|checkbox|radio" [name="someName"]/>
+
+## Variant
+
+Syntactic sugar to "automatize" labelling :
+
+    <xt:use id="uid" types="input" param="type=(text|password|checkbox|radio);[value=someValue];[name=someName];[class=cname]">Some label</xt:use>
+
+Would generate :
+
+    <label [class="cname (text|password)"] for="uid">Some label</label> <input id="uid" [class="cname"] type="text|password" [name="someName"]/>       
+    <input id="uid" [class="cname"] type="radio|checkbox" [name="someName"]/> <label [class="cname (radio|checkbox)"] for="uid">Some label</label>
+
+**Note** : if the last form is used within an <xt:repeat> element, a unique _uid_ would be generated in each row (that's the reason why using it)
+
+Eventually we may also consider : 
+
+    <xt:use types="input" param="type=(text|password|checkbox|radio);[value=someValue];[name=someName];[class=cname]">Some label</xt:use>
+
+Would generate :
+
+    <label [class="cname"]><span class="(text|password) axel-label">Some label</span><input [class="cname"] type="text|password" [name="someName"]/></label>
+    <label [class="cname"]><input [class="cname"] type="radio|checkbox" [name="someName"]/><span class="(text|password) axel-label">some label</span></label>
 
 Text input
 ---
 
     <label class="label" for="name">Nom :</label><xt:use id="name" types="input" label="Name" param="type=text">entrez votre nom</xt:use>
 
-Would generate :
+XML output :
 
     <Name>entrez votre nom</Name>
     
@@ -31,7 +55,7 @@ Radio buttons
       <label><xt:use types="input" param="type=radio;name=payment_method;value=money\ card">Money order</xt:use>
     </label>
 
-Would generate : 
+XML output : 
 
     <PaymentMethod>credit card</PaymentMethod>
   
