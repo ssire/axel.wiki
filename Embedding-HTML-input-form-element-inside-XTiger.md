@@ -13,11 +13,12 @@ would generate a view :
 
 Syntactic sugar to "automatize" labelling :
 
-    <xt:use id="uid" types="input" param="type=(text|password|checkbox|radio);[value=someValue];[name=someName];[class=cname]">Some label</xt:use>
+    <xt:use id="uid" types="input" param="type=(text|password);placeholder=some\ text;[value=someValue];[name=someName];[class=cname]">Some label</xt:use>
+    <xt:use id="uid" types="input" param="type=(checkbox|radio);[value=someValue];[name=someName];[class=cname]">Some label</xt:use>
 
 Would generate :
 
-    <label [class="cname (text|password)"] for="uid">Some label</label> <input id="uid" [class="cname"] type="text|password" [name="someName"]/>       
+    <label [class="cname (text|password)"] for="uid">Some label</label> <input id="uid" placeholder="some\ text" [class="cname"] type="text|password" [name="someName"]/>
     <input id="uid" [class="cname"] type="radio|checkbox" [name="someName"]/> <label [class="cname (radio|checkbox)"] for="uid">Some label</label>
 
 **Note** : if the last form is used within an <xt:repeat> element, a unique _uid_ would be generated in each row (that's the reason why using it)
