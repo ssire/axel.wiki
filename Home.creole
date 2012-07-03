@@ -4,6 +4,7 @@ AXEL development plan
 
 * plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
 * templates cleanup : only keep significant templates in the templates folder
+* 'select' plugin with a [[select_model_URL|Ajax-List-Model]] parameter to retrieve the options with AJAX
 
 ==Planned (but not started)==
 
