@@ -2,12 +2,19 @@ AXEL development plan
 
 ==In progress==
 
-* 'content' plugin (using HTML5 contentEditable attribute to replace the input/textarea)
+* plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
+* templates cleanup : only keep significant templates in the templates folder
 
 ==Planned (but not started)==
 
-* [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic and underscore 
+* filter code cleanup : introducing a new **$axel.registerFilter** mechanism
+* finalize [[Plugin-API]] (taking inspiration from [[x-tag|http://mozilla.github.com/x-tag/]])
+* [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic, underscore and links 
+* develop [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
+* migration of the AXEL officiel web site to Git Hub (axel.github.com ?)
 
 ==Done==
 
-* [[DatePicker]] (a DatePicker based on jQuery has been added to AXEL since that page was written)
+* 'content' plugin (using HTML5 contentEditable attribute to replace the input/textarea) [see [[commit|https://github.com/ssire/axel/commit/7c8c6543f8455ef14979663e86aafc982f4feb4a]]]
+* 'file' upload plugin (at least PDF) [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
+* [[DatePicker]] (a DatePicker based on jQuery has been added to AXEL since that page was written) [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
