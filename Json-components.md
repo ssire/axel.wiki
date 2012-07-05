@@ -63,3 +63,71 @@ Could be written :
             'minOccurs' : 1,
             'maxOccurs' : '*'
          }
+
+## Complete example
+
+This is pure brainstorming
+
+Javascript file defining a template (e.g. `persons.js`) : 
+
+    var aDate =  {
+       'Day' : {
+        '#content' : '#number',
+        'bind' : '(. >= 0) and (. <= 31)'
+       }
+       'Month' : {
+        '#content' : '#select',
+        values : ['january', 'february', ...,  'december']
+       },
+       'Year' : {
+        '#content' : '#number',
+        'bind' : '(. > 1901) and (. < ' + new Date().Year() + ')'
+       }
+      }
+
+    var templates = 
+      {
+       'Root' : '<div class="Person"><Persons/></div>', 
+       'Persons' : '<repeat minOccurs="0" maxOccurs="1"><Person/></repeat>',
+       'Person' : '<div class="sortable"><p><FirstName/><LastName/>(<span class="birthdate"><Birthdate option="unset"/></span> )<menu-marker/></p><Address/></div>',
+       'Birthdate' : ['<Day/>-<Month/>-<Year/>', aDate],
+       'FirstName' : '#text',
+       'Address' : '<div class="address"><select><LongAddress/><ShortAddress/></select></div>',
+       'LongAddress' : '<p><Line1/></p><p><Line2 option="unset"/></p><p><Code/><City/></p>',
+       'ShortAddress' : '#text',
+       'LastName' : {
+         $content : '#text',
+         class : 'sortkey'
+        }
+       };
+
+    $axel.registerTemplate( 'persons', templates);
+    /* 
+      INTERNALS : terminal plugins registered via 
+      #axel.registerPlugin('#text', TextFactory);
+      #axel.registerPlugin('#number', NumberFactory);
+      #axel.registerPlugin('#select', SelectFactory);
+    */
+
+XHTML file defining the editable page
+
+    <!DOCTYPE html>
+
+    <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+    	<title>untitled</title>
+    	<script type="text/javascript" charset="utf-8" src="axel.js"/>
+    	<script type="text/javascript" charset="utf-8" src="persons.js"/>
+    	<script type="text/javascript" charset="utf-8" src="sort.js"/> 
+    	<!-- sort.js : hypothetical library to sort a set of elements identified with a class name 
+    	               using a key target with a CSS selector
+    	              e.g: $sort.sort('.sortable', '.sortkey') -->
+    </head>
+
+    <body>
+      <p>Participants</p>
+      <div data-editor="persons" data-src="persons.xml"/>
+    </body>
+    </html>
