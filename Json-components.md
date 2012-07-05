@@ -83,14 +83,17 @@ Javascript file defining a template (e.g. `persons.js`) :
         '#content' : '#number',
         'bind' : '(. > 1901) and (. < ' + new Date().Year() + ')'
        }
-      }
+      };
+
+    // basic components sharing mechanism
+    $axel.components.define('dateType', ['<Day/>-<Month/>-<Year/>', aDate]);
 
     var templates = 
       {
        'Root' : '<div class="Person"><Persons/></div>', 
        'Persons' : '<repeat minOccurs="0" maxOccurs="1"><Person/></repeat>',
        'Person' : '<div class="sortable"><p><FirstName/><LastName/>(<span class="birthdate"><Birthdate option="unset"/></span> )<menu-marker/></p><Address/></div>',
-       'Birthdate' : ['<Day/>-<Month/>-<Year/>', aDate],
+       'Birthdate' :  $axel.components.reuse('dateType'), // similar to xt:import
        'FirstName' : '#text',
        'Address' : '<div class="address"><select><LongAddress/><ShortAddress/></select></div>',
        'LongAddress' : '<p><Line1/></p><p><Line2 option="unset"/></p><p><Code/><City/></p>',
