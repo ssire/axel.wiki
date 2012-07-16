@@ -10,6 +10,8 @@ report on some tests done with iOs 5.x...
 
 * while editing a 'text' or 'content' field, the 'blur' handler is not called when clicking in a non-editable area outside of the field => should we simulate it by tracking touch events outside of the field ? currently this is a minor problem as it is always possible to dismiss the keyboard from the keyboard
 
+* the carret in a 'content' field is visible if and only if the field contains at least 1 character, this may be disturbing if the user deletes all the characters even if it works anyway
+
 ## Required adaptations
 
 * 'select' plugin broken => replace 'mousedown' events with 'touchstart' events
