@@ -18,14 +18,14 @@ report on some tests done with iOs 5.x...
 
 * 'text' plugin :
 
-** clicking on another 'text' field to change focus causes the keyboard to disappear, focus is sent to the target field but the user needs to touch again the field to make the keyboard appear => this seem to be a known issue with iOS (only a user event on the `<input>` or `<textarea>` causes the keyboard to appear, and in our case focus is  programmatically transfered because the click is on a handler) 
+    * clicking on another 'text' field to change focus causes the keyboard to disappear, focus is sent to the target field but the user needs to touch again the field to make the keyboard appear => this seem to be a known issue with iOS (only a user event on the `<input>` or `<textarea>` causes the keyboard to appear, and in our case focus is  programmatically transfered because the click is on a handler) 
 
-** `setSelectionRange` does not move the caret in `xtdom.focusAndMoveCaretTo`
+    * `setSelectionRange` does not move the caret in `xtdom.focusAndMoveCaretTo`
 
-** iPad "next" and "prev" keyboard navigation does not detect / chain the 'text' fields
+    * iPad "next" and "prev" keyboard navigation does not detect / chain the 'text' fields
 
 * default content selection when first editing a 'text' or 'content' field
 
-** the call to  `aField.select()` in `xtdom.focusAndSelect` does not work with `<input>` and `<textarea>` => one solution is to clear the field value instead (same behavior as HTML5 placeholder attribute) using `aField.value = ''`
+    * the call to  `aField.select()` in `xtdom.focusAndSelect` does not work with `<input>` and `<textarea>` => one solution is to clear the field value instead (same behavior as HTML5 placeholder attribute) using `aField.value = ''`
 
-** I dint' find a way to do it for a `contentEditable` span ('content' plugin) : `select()`, `setSelectionRange()`, `execCommand('selectAll')` all fail, and reseting the field value to the empty string makes the carret top disappear completely
+    * I dint' find a way to do it for a `contentEditable` span ('content' plugin) : `select()`, `setSelectionRange()`, `execCommand('selectAll')` all fail, and resetting the field value to the empty string makes the carret top disappear completely
