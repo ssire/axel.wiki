@@ -20,9 +20,9 @@ report on some tests done with iOs 5.x...
 
     * clicking on another 'text' field to change focus causes the keyboard to disappear, focus is sent to the target field but the user needs to touch again the field to make the keyboard appear => this seem to be a known issue with iOS (only a user event on the `<input>` or `<textarea>` causes the keyboard to appear, and in our case focus is  programmatically transfered because the click is on a handler) 
 
-    * `setSelectionRange` does not move the caret in `xtdom.focusAndMoveCaretTo`
-
     * iPad "next" and "prev" keyboard navigation does not detect / chain the 'text' fields
+
+    * TODO: check that `xtdom.focusAndMoveCaretTo` call to `setSelectionRange` works (but currently the offset is not correctly computed when editing in an iFrame)
 
 * default content selection when first editing a 'text' or 'content' field
 
