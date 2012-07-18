@@ -1,0 +1,40 @@
+Solutions to improve the 'photo' upload plugin
+
+## Simplify communication protocol
+
+Currently the plugin either uses a classical form submission with an embedded iframe 'xt-photo-target' frame to receive the server notification, or a 'dataform' submission simulating a form submission with XHR2 FormData. 
+
+A deprecated binary form submission with XHR had been implemented, but its server-side counterpart is usually more complex. Its only justification was to be able to transmit dropped files, but this can be done with XHR2 FormData that should be available whenever the drag and drop API is available too.
+
+With the **classical form submission** method the server is expected to return an HTML document only containing a Javascript call to `window.parent.finishTransmission` with either success or error code / message. This requires that the iframe parent window defines a `finishTransmission` method.
+
+With the **XHR2 form submission** method the server is expected to return a plain text document with either success or error code / message.
+
+Suggested simplifications: 
+
+* use a single notification format to break the dependency between client / server code  (e.g. plain text, JSON)
+* always use XHR2 FormData first if available
+* fallback to the form submission with the embedded iframe otherwise
+
+## Server-side failure detection
+
+**Objective** : detect that the server fails to return the standard notification and convert this to an error 
+
+With the **classical form submission** method one solution is to poll `frames['xt-photo-target'].document.body` until either the standard notification is received, or it detects a non standard content (e.g. an exception returned by the server), or too much time has ellapsed.  
+
+With the **XHR2 form submission** method the code interpreted the answer must try to interpret the non standard content.
+
+EVENTUALLY when deploying AXEL with a given server there should be a way to register a function to decode non-standard notifications that depend of the server architecture (for instance eXist-DB exceptions).
+
+## User interface improvements
+
+* using a preflighted request to manually set the URL name for the image
+* resizing images (using direct manipulation handles) => maybe this can be implemented as a filter (?)
+* do not use a lens, only manipulate the image (see 'file' upload plugin philosophy)
+* give choice between upload a file or enter an image URL
+* support drag and drop (including with image preview before saving)
+
+## Other suggestions
+
+* support warning messages [[see Issue 13|https://github.com/ssire/axel/issues/13]] 
+
