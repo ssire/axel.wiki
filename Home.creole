@@ -12,10 +12,11 @@ AXEL development plan
 * filter code cleanup : introducing a new **$axel.registerFilter** mechanism
 * finalize [[Plugin-API]] (taking inspiration from [[x-tag|http://mozilla.github.com/x-tag/]])
 * [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic, underscore and links 
+* better [['photo'|Better-Photo]] upload plugin
 * develop [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
 * [[JSON-Adapter]] to use JSON data to feed templates instead of XML
 * [[JSON-Components]] support an alternative JSON syntax to declare XTiger components
-* migration of the AXEL officiel web site to Git Hub (axel.github.com ?)
+* migration of the AXEL officiel web site to Git Hub (via gh-pages branch to generate axel.github.com)
 
 ==Done==
 
