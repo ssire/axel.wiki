@@ -26,6 +26,14 @@ With the **XHR2 form submission** method the code interpreted the answer must tr
 
 EVENTUALLY when deploying AXEL with a given server there should be a way to register a function to decode non-standard notifications that depend of the server architecture (for instance eXist-DB exceptions).
 
+## Recovering from server-side failure
+
+Currently if the user is replacing a photo and there is a failure, the plugin puts itself in an Error state and when saving the document the original photo is lost. We should not lost the photo when saving. 
+
+A solution is to add a "dismissable error" state with a "dismiss" button in the plugin lens that would return to the original photo. In addition when saving the document, all the photos in "dismissable error" state would save the original photo.
+
+A possible extension of this "dismissable state" could be to make a more powerful selection model where the photo lens would allow to browse all the photo associated with a document during an editing session and to be able to select any one at a given insertion point. That would allow to easily swap photos (easier than current cut and paste).
+
 ## User interface improvements
 
 * using a preflighted request to manually set the URL name for the image
