@@ -21,7 +21,23 @@ Exemple :
 
 ### Issues
 
-The example above uses a 'style' filter that applies the new value to the DOM for immediate feedback, in case the component / menu is a shared DOM tree, we must find a way for the filter to locate the menu handle to resolve it's target according to it (maybe with a new getComponentHandle() that would return the handle if the component is inserted as a detachable menu, and null otherwise ?). 
+* the example above uses a 'style' filter that applies the new value to the DOM for immediate feedback, in case the component / menu is a shared DOM tree, we must find a way for the filter to locate the menu handle to resolve it's target according to it (maybe with a new getComponentHandle() that would return the handle if the component is inserted as a detachable menu, and null otherwise ?). 
+
+* where and how to setup a detachable menu handler 
+
+For the second question we could imagine that the `xt:use` of a detachable menu renders it's content as HTML and subscribes to it, e.g.:
+
+     <xt:use types="t_style" param="detachable=true"><span class="style-menu">Style</span></xt:use>
+
+Alternatively we could modify AXEL to manage a focus chain at the __component__ level and define a mechanism to trigger detachable menus of a given type using an external command. That would allow to design some menu bars applying to the whole document, e.g. :
+
+     <xt:use types="t_style" param="detachable=true;detachable_type=style"/>
+
+would allow to define a corresponding button :
+
+     <button data-deachable="style"/>Style</button>
+
+then with little javascript code the button would be activated when a component with a detachable menu of type __style__ would have the focus, and clicking on the button would show the menu
 
 ### Benefits
 
