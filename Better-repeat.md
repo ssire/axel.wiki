@@ -40,5 +40,33 @@ To allow moving some slices from one repeater to another
 * how to detect that two repeaters are _compatible_
 * how to re-parent the slice once dropped in a new repeater
 
+Two repeaters are compatible iff they share the same declaration. Basically, that means they share the same component, which we could record (repeater.componentId) while parsing/generating the editable DOM ?
 
+Typical example: move Item between two repeaters generated from the same t_list component.
 
+That notion also support reusing components with different contexts. For instance in the code below if would be possible to move an Item from context_1 to context_2 :
+
+      <xt:component types="t_list"> 
+        <xt:repeat minOccurs="1" maxOccurs="*" pseudoLabel="Item">
+            <li><xt:use types="content" label="Item">élément de liste</xt:use><xt:menu-marker/></li>
+        </xt:repeat>
+      </xt:component>
+
+      <xt:component types="t_context1">
+         ...
+         <xt:use types="t_list"/>
+         ...
+      </xt:component>
+
+      <xt:component types="t_context2">
+         ...
+         <xt:use types="t_list"/>
+         ...
+      </xt:component>
+
+Thus the code handling SHIFT-(+) would:
+
+* paste the latest compatible slice from the CUT stack
+* if there is a repeater change then re-parent the repeater
+
+**Issue** : how does the UNDO stack interfer with the CUT stack ?
