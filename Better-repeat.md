@@ -103,13 +103,19 @@ then one could subscribe with:
 
 ## Manage `id` attribute withen repeaters
 
-How to deal with `id` attributes in repeated slices ?
+How to deal with `id` attributes in repeated slices 
 
 ## Generate counters in repeaters
 
 How to generate numbers reflecting slice index in repeated content ?
 
-One solution is to use CSS to generate content
+Support the case where we want to serialize these numbers as part as the XML content (are there some use cases ?) ?
+
+One solution is to use CSS to generate content maybe that is sufficient ? 
+
+Example: 
+
+* ordering forms (carts with several items)
 
 
  
