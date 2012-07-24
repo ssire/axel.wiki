@@ -5,6 +5,9 @@ Extend `repeat.js` repetition editor code to support new features.
 * support undo delete (redo is not really necessary since it's just a question of clicking SHIT-(-) again)
 * become resilient to external DOM slice reordering (drag-and-drop reordering)
 * support cross-repeaters cut-and-paste
+* generate live cycle DOM event
+* manage `id` attribute withen repeaters
+* generate counters in repeaters
 
 ## Undo support
 
@@ -70,3 +73,43 @@ Thus the code handling SHIFT-(+) would:
 * if there is a repeater change then re-parent the repeater
 
 **Issue** : how does the UNDO stack interfer with the CUT stack ?
+
+## Live cycle DOM event
+
+Currently the repeater uses the can /execute mechanism to call `duplicate` and `remove` methods on all the plugins contained in a slice iff they are defined by a plugin. 
+
+Couldn't we use also (or in place) custom DOM events.
+
+**Benefits** : 
+
+* not only plugins could get these events but any handler set by template container
+* reusing browser event dispatching (more efficient)
+
+The question remains of where to dispatch such events ? 
+
+A typical scenario is to be able to register external handlers with nodes in a slice in a repetition, and to be able to register those handlers in repeated slices too, without touching plugins code. That would require to subscribe to a DUPLICATED event to an event source (which ones ?).
+
+On solution could be to introduce a `xt:event-marker` marker similar to the `xt:menu-marker` to serve as the event source used by a repeater to generate events:
+ 
+    <div id="someId">
+       <xt:repeat>
+         <xt:event-marker/>       
+       </xt:repeat>
+    </div>
+
+then one could subscribe with:
+
+    $('#someId').bind('DUPLICATED', callback)
+
+## Manage `id` attribute withen repeaters
+
+How to deal with `id` attributes in repeated slices ?
+
+## Generate counters in repeaters
+
+How to generate numbers reflecting slice index in repeated content ?
+
+One solution is to use CSS to generate content
+
+
+ 
