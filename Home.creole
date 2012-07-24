@@ -9,6 +9,7 @@ AXEL development plan
 
 ==Planned (but not started)==
 
+* better [[repetition editor|Better-Repetition]] 
 * filter code cleanup : introducing a new **$axel.registerFilter** mechanism
 * finalize [[Plugin-API]] (taking inspiration from [[x-tag|http://mozilla.github.com/x-tag/]])
 * [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic, underscore and links 
