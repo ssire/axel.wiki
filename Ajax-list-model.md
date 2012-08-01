@@ -43,7 +43,7 @@ Possible variants :
 Where to declare the URL of the list resource ?
 
 * using the standard `param` attribute of XTiger XML  `param="select_model_URL=/belgique/provinces"` 
-* creating a new attribute such as `src="/belgique/provinces"` (shorter)
+* creating a new attribute such as `model="/belgique/provinces"` (shorter), the `model` attribute could be generalized to any primitive editor supporting external configuration
 
 
 
