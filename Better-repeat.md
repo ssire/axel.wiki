@@ -3,9 +3,9 @@ Extend `repeat.js` repetition editor code to support new features.
 **Requested features** :
 
 * support undo delete (redo is not really necessary since it's just a question of clicking SHIT-(-) again)
-* become resilient to external DOM slice reordering (drag-and-drop reordering)
+* become resilient to external DOM slice reordering (drag-and-drop reordering, sorting using external library)
 * support cross-repeaters cut-and-paste
-* generate live cycle DOM event
+* generate life cycle DOM event
 * manage `id` attribute withen repeaters
 * generate counters in repeaters
 
@@ -25,7 +25,7 @@ Solutions :
 
 ## Slice reordering resilience
 
-If the repeater can be resilient to slice reordering, then it becomes possible to add drag and drop support in a totally decoupled way from AXEL code (e.g. using external libraries such as jQuery). 
+If the repeater can be resilient to slice reordering, then it becomes possible to add drag and drop support in a totally decoupled way from AXEL code (e.g. using external libraries such as jQuery). Similarly it becomes possible to sort repeater rows.
 
 Note that that seems feasible only to support drag-and-drop within a single repeater, to support cross-repeaters drag-and-drop is at least as difficult as to support cross-repeaters cut-and-paste (re-parenting repeater issue).
 
@@ -74,7 +74,7 @@ Thus the code handling SHIFT-(+) would:
 
 **Issue** : how does the UNDO stack interfer with the CUT stack ?
 
-## Live cycle DOM event
+## Life cycle DOM event
 
 Currently the repeater uses the can /execute mechanism to call `duplicate` and `remove` methods on all the plugins contained in a slice iff they are defined by a plugin. 
 
