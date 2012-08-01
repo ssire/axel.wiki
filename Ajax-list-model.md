@@ -38,7 +38,13 @@ Possible variants :
 * include images / icons URLs to represent choices with an image
 * replace Name with an arbitrary HTML snippet
 
-### Issues
+### Select instance URL declaration
 
-Make a state of the art on standard ways to represent this kind of lists
+Where to declare the URL of the list resource ?
+
+* using the standard `param` attribute of XTiger XML  `param="select_model_URL=/belgique/provinces"` 
+* creating a new attribute such as `src="/belgique/provinces"` (shorter)
+
+
+
 
