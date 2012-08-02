@@ -20,23 +20,23 @@ Note: currently 'select' is the only plugin to select choices in a list, but we 
 
 ### Data model representation format
 
-We can invent a generic format, such as (talking the exampke above) :
+We can pick up a generic format [taking inspiration from XForms](http://en.wikibooks.org/wiki/XForms/Select), such as (using the same example as above) :
 
-    <Choices Default="1">
-      <Choice >
-        <Name>Anvers</Name>
-        <Value>1</Name>
-      </Choice>
-      <Choice>
-        <Name>Brabant\ flamand</Name>
-        <Value>2</Name>
-      </Choice>
+    <select default="1">
+      <item >
+        <label>Anvers</label>
+        <value>1</value>
+      </item>
+      <item>
+        <label>Brabant\ flamand</label>
+        <value>2</value>
+      </item>
       ...
-      <Choice>
-        <Name>Namur</Name>
-        <Value>10</Name>
-      </Choice>
-    </Choice>
+      <item>
+        <label>Namur</label>
+        <value>10</value>
+      </item>
+    </select>
 
 Another option is to directly consider HTML select format:
 
