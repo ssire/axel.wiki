@@ -1,10 +1,8 @@
-## XML syntax to describe options for choices controls
+## XML syntax to describe list of options in plugins
 
-**Objective** : to be able to load the list of options in plugins such as 'select' that present a list of choices to the user.
+**Objective** : to download the list of options for plugins such as 'select' from a web service specified by URL. One of the expected benefit is to decouple the declaration of selection list options from the template source, thus simplifying creation of generated list options.
 
-Note: currently 'select' is the only plugin to select choices in a list, but we have some plans to create new ones, like a 'list' plugin that (like select in XForms) would allow to take several appearances (drop down list, radio buttons, etc.) and to support multiple selections.
-
-Replace something like : 
+This feature would allow to replace something like :
 
     <xt:use types="select" option="unset" label="Province" default="Anvers"
             values="1 2 3 4 ... 9 10"
@@ -12,9 +10,17 @@ Replace something like :
 
 by 
 
-    <xt:use types="select" option="unset" param="select_model_URL=/belgique/provinces"/>
+    <xt:use types="select" option="unset" param="model=/belgique/provinces"/>
 
-where the representation for the resource `/belgique/provinces` would be something like (values are unique) :
+The _model_ parameter could become a convention to name the parameter indicating a URL from where to download additional data to initialize a plugin (_it's name is taken from the notion of binding a control to a model in XForms_). The downloading may start during template transformation (it should be asynchronous), or we can introduce AXEL life cycle events (or callbacks) into the plugin API for that purpose. 
+
+From a UI point of view, the plugin should manage an "initialization in progress" state to inform the user in case the model is not immediately available.
+
+Note: currently 'select' is the only plugin to select choices in a list, but we have some plans to create new ones, like a 'list' plugin that (like select in XForms) would allow to take several appearances (drop down list, radio buttons, etc.) and to support multiple selection.
+
+### Data model representation format
+
+We can invent a generic format, such as (talking the exampke above) :
 
     <Choices Default="1">
       <Choice >
@@ -32,19 +38,21 @@ where the representation for the resource `/belgique/provinces` would be somethi
       </Choice>
     </Choice>
 
-Possible variants : 
+Another option is to directly consider HTML select format:
+
+    <select>
+      <option value="1" selected="true">Anvers</option>
+      <option value="2">Anvers</option>
+      ...
+      <option value="10">Namur</option>
+    </select>
+
+Note that in the case of the HTML select format, we may eventually consider directly initializing the innerHTML of the control to the data model representation. However this is quite limited since HTML option element only accepts plain text content (see _Other requirements_ below).
+
+### Other requirements
+
+The selection of a data model format may also depend of the following requirements that may or may not apply :
 
 * JSON serialization (`/belgique/provinces.json`)
 * include images / icons URLs to represent choices with an image
 * replace Name with an arbitrary HTML snippet
-
-### Select instance URL declaration
-
-Where to declare the URL of the list resource ?
-
-* using the standard `param` attribute of XTiger XML  `param="select_model_URL=/belgique/provinces"` 
-* creating a new attribute such as `model="/belgique/provinces"` (shorter), the `model` attribute could be generalized to any primitive editor supporting external configuration
-
-
-
-
