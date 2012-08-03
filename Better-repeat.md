@@ -8,6 +8,7 @@ Extend `repeat.js` repetition editor code to support new features.
 * generate life cycle DOM event
 * manage `id` attribute withen repeaters
 * generate counters in repeaters
+* support auto-repetition
 
 ## Undo support
 
@@ -117,5 +118,24 @@ Example:
 
 * ordering forms (carts with several items)
 
+## Support auto-repetition
 
- 
+**Objective** : define a mode that simulates classical text editors where hitting return on a paragraph generates a new paragraph
+
+Basically there are two strategies to enable this feature :
+
+* controlled by the repeater itself
+* controlled by a filter placed on the field(s) that should trigger auto-repetition
+
+For instance with the second solution, one could declare:
+
+    <xt:repeat minOccurs="0" maxOccurs="*" pseudoLabel="p">
+      <p><xt:use types="content" label="p" param="filter=autorepeat">Paragraph</xt:use></p>
+    </xt:repeat>
+
+then when validating the field the `autorepeat` filter would ask the parent repeater to create a new slice, then it would give focus to the same field in the new slice.
+
+From a user experience pov we must define then how to cancel the new field if this is not the desired effect. Two potential solutions :
+
+* use Ctrl-RC to trigger the new field creation, so that it will be only created when intended to
+* track a second RC without intermediate input so that RC + RC would not create the new slice, this can be done with a timer to avoid the slice duplication once the user has understood it
