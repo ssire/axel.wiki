@@ -3,7 +3,7 @@ AXEL development plan
 ==In progress==
 
 * plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
-* templates cleanup : only keep significant templates in the templates folder
+* [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
 * 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
 * [[iPad compatibility|iPad-Compatibility]] to improve user experience on iPad
 
