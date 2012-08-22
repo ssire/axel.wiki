@@ -23,6 +23,7 @@ Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-sp
 * 'style' : turns input into live style commands applied to the document
 * [['event'|The-'event'-filter]] : trigger editing life cycle events to attach Javascript callbacks
 * 'autocomplete' : turns input field into auto-complete field
+* 'image' : interprets input as an image URL
 * 'video' : interprets input as a YouTube video URL
 
 ## In progress
