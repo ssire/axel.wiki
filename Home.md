@@ -2,35 +2,37 @@ AXEL early documentation and development plan
 
 Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-spec.html]] to get an overview of AXEL document template syntax. Note that the specification will be updated soon to reflect latest additions.
 
-Primitive editors :
+## Documentation
 
-* 'text' : basic text entry field (see XTiger XML spec)
+**Synopsis** : `<xt:use types="plugin" param="filter=name">prompt</xt:use>`
+
+### Primitive editors (`types="plugin"`)
+
+* 'text' : basic text entry field
 * 'content' : browser's native text entry field [see [[commit|https://github.com/ssire/axel/commit/7c8c6543f8455ef14979663e86aafc982f4feb4a]]]
-* 'select' : selection list 1 among n (see XTiger XML spec)
+* 'select' : selection list 1 among n
 * 'photo' : photo upload dialog
 * 'file' : file (currently PDF) upload dialog [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
+* 'input' : native HTML input field for forms (input, checkbox, radio button)
 
-Filters (to create new input fields) : 
+### Filters (`param="filter=name"`)
 
 * [['date'|The-'date'-filter]] : calendar entry [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
+* 'wiki' : text formatting (bold, italics, verbatim, link)
+* [['optional'|The-'optional'-filter]] : cancel XML output when content equals default content
+* 'style' : turns input into live style commands applied to the document
+* [['event'|The-'event'-filter]] : trigger editing life cycle events to attach Javascript callbacks
+* 'autocomplete' : turns input field into auto-complete field
+* 'video' : interprets input as a YouTube video URL
 
-Filters (to change serialization) :
-
-* [['optional'|The-'optional'-filter]] : cancel output for non edited content 
-
-Filters (to create advanced interactions) :
-
-* [['event'|The-'event'-filter]] filter : trigger editing life cycle events
-
-
-==In progress==
+## In progress
 
 * plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
 * [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
 * 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
 * [[iPad compatibility|iPad-Compatibility]] to improve user experience on iPad
 
-==Planned (but not started)==
+## Planned (but not started)
 
 * better [[repeater|Better-Repeat]] 
 * better [['photo'|Better-Photo]] upload plugin
