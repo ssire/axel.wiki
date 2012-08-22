@@ -28,7 +28,7 @@ Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-sp
 
 ## In progress
 
-* plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
+* group generic helper functions into a global **$axel** wrapper object (e.g. _$axel.registerPlugin_)
 * [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
 * 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
 * [[iPad compatibility|iPad-Compatibility]] to improve user experience on iPad
@@ -38,8 +38,8 @@ Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-sp
 * 'hidden' plugin (or filter?) to output constant hidden data like in HTML forms
 * better [[repeater|Better-Repeat]] 
 * better [['photo'|Better-Photo]] upload plugin
-* filter code cleanup : introducing a new **$axel.registerFilter** mechanism
-* finalize [[Plugin-API]] (taking inspiration from [[x-tag|http://mozilla.github.com/x-tag/]])
+* final filter API (with _$axel.registerFilter_)
+* final [[Plugin-API]] (taking inspiration from [[x-tag|http://mozilla.github.com/x-tag/]])
 * [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic, underscore and links 
 * develop [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
 * [[JSON-Adapter]] to use JSON data to feed templates instead of XML
