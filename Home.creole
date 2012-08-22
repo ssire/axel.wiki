@@ -1,18 +1,30 @@
 AXEL early documentation and development plan
 
-==Documentation==
+Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-spec.html]] to get an overview of AXEL document template syntax. Note that the specification will be updated soon to reflect latest additions.
 
-* [['date'|The-'date'-filter]] filter [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
-* [['optional'|The-'optional'-filter]] filter 
+Primitive editors :
 
-==Done==
+* 'text' : basic text entry field (see XTiger XML spec)
+* 'content' : browser's native text entry field [see [[commit|https://github.com/ssire/axel/commit/7c8c6543f8455ef14979663e86aafc982f4feb4a]]]
+* 'select' : selection list 1 among n (see XTiger XML spec)
+* 'photo' : photo upload dialog
+* 'file' : file (currently PDF) upload dialog [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
 
-* 'content' plugin (using HTML5 contentEditable attribute to replace the input/textarea) [see [[commit|https://github.com/ssire/axel/commit/7c8c6543f8455ef14979663e86aafc982f4feb4a]]]
-* 'file' upload plugin (at least PDF) [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
+Filters (to create new input fields) : 
+
+* [['date'|The-'date'-filter]] : calendar entry [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
+
+Filters (to change serialization) :
+
+* [['optional'|The-'optional'-filter]] : cancel output for non edited content 
+
+Filters (to create advanced interactions) :
+
+* [['event'|The-'event'-filter]] filter : trigger editing life cycle events
+
 
 ==In progress==
 
-* [['event'|The-'event'-filter]] filter
 * plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
 * [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
 * 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
