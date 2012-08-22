@@ -1,7 +1,18 @@
-AXEL development plan
+AXEL early documentation and development plan
+
+==Documentation==
+
+* [['date'|DatePicker]] filter [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
+* [['optional'|Optional]] filter 
+
+==Done==
+
+* 'content' plugin (using HTML5 contentEditable attribute to replace the input/textarea) [see [[commit|https://github.com/ssire/axel/commit/7c8c6543f8455ef14979663e86aafc982f4feb4a]]]
+* 'file' upload plugin (at least PDF) [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
 
 ==In progress==
 
+* [['event'|Event]] filter
 * plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
 * [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
 * 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
@@ -19,8 +30,4 @@ AXEL development plan
 * [[JSON-Components]] support an alternative JSON syntax to declare XTiger components
 * migration of the AXEL officiel web site to Git Hub (via gh-pages branch to generate axel.github.com)
 
-==Done==
 
-* 'content' plugin (using HTML5 contentEditable attribute to replace the input/textarea) [see [[commit|https://github.com/ssire/axel/commit/7c8c6543f8455ef14979663e86aafc982f4feb4a]]]
-* 'file' upload plugin (at least PDF) [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
-* [[DatePicker]] (a DatePicker based on jQuery has been added to AXEL since that page was written) [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
