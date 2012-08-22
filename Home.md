@@ -28,7 +28,7 @@ Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-sp
 
 ## In progress
 
-* group generic helper functions into a global **$axel** wrapper object (e.g. _$axel.registerPlugin_)
+* group generic helper functions into a global **$axel** [wrapper object](Wrapped-set) (e.g. _$axel.registerPlugin_)
 * [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
 * 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
 * [[iPad compatibility|iPad-Compatibility]] to improve user experience on iPad
