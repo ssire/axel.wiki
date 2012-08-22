@@ -35,6 +35,7 @@ Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-sp
 
 ## Planned (but not started)
 
+* 'hidden' plugin (or filter?) to output constant hidden data like in HTML forms
 * better [[repeater|Better-Repeat]] 
 * better [['photo'|Better-Photo]] upload plugin
 * filter code cleanup : introducing a new **$axel.registerFilter** mechanism
