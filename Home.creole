@@ -2,8 +2,8 @@ AXEL early documentation and development plan
 
 ==Documentation==
 
-* [['date'|DatePicker]] filter [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
-* [['optional'|Optional]] filter 
+* [['date'|The-'date'-filter]] filter [see [[commit|https://github.com/ssire/axel/commit/8514934687610dbc035d0cdaa50e78d9ad3df344]]]
+* [['optional'|The-'optional'-filter]] filter 
 
 ==Done==
 
@@ -12,7 +12,7 @@ AXEL early documentation and development plan
 
 ==In progress==
 
-* [['event'|Event]] filter
+* [['event'|The-'event'-filter]] filter
 * plugin code cleanup : using the new **$axel.registerPlugin** mechanism introduced for the 'content' plugin
 * [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
 * 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
