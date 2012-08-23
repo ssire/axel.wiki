@@ -26,6 +26,11 @@ Read the [[XTiger XML Specification|http://media.epfl.ch/Templates/XTiger-XML-sp
 * 'image' : interprets input as an image URL
 * 'video' : interprets input as a YouTube video URL
 
+### Bindings (`data-binding="name"`)
+
+* [['interval'|The-'interval'-binding]] : constrain two dates to follow each other
+* [['conditional'|The-'conditional'-binding]] : constrain some fields to depend on the value of another field
+
 ## In progress
 
 * group generic helper functions into a global **$axel** [wrapper object](Wrapped-set) (e.g. _$axel.registerPlugin_)
