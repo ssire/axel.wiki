@@ -1,8 +1,37 @@
-AXEL early documentation and development plan
+The [[XTiger XML Specification|http://ssire.github.com/xtiger-xml-spec/]] describes the document template syntax.
 
-Read the [[XTiger XML Specification|http://ssire.github.com/xtiger-xml-spec/]] to get an overview of AXEL document template syntax. Note that the specification will be updated soon to reflect latest additions.
+## AXEL Roadmap
 
-## Documentation
+_[[AXEL latest version|http://ssire.github.com/axel]] is in bold_
+
+### Current planning 
+
+* **1.3.0** : suppression of service API and services, introduction of [$axel() wrapped set](Wrapped-set) function, introduction of [['event' filter|The-'event'-filter]], finalization of [[$axel.plugin object|Plugin-API]]  to register and write plugins, better [[iPad compatibility|iPad-Compatibility]]
+* 1.3.1 : finalization of [[$axel.filter object|Filter-API]] to register and write plugins
+* 1.3.? : $axel().serialize function to serialize as XML a sub-tree extracted as a wrapped-set
+* 1.3.? : $axel().load( xml_string | URL ) function to dynamically load XML data into a sub-tree
+* 1.3.? : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
+* 1.3.? : 'select' plugin with a [[model="url"|Ajax-List-Model]] parameter to initialize the list of options from an external url
+
+### To be planned
+
+* extension of `<xt:use label="name"/>` to `<xt:use label="name.classname"/>` to support class name disjunction in templates targeted at HTML (e.g. documentation or specification template) 
+* [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic, underscore and links 
+* better [['photo'|Better-Photo]] upload plugin
+* better [[repeater|Better-Repeat]] 
+* 'hidden' filter to hide a field, 'constant' plugin to output constant data, both allow to implement hidden fields as in HTML forms
+* removal of "string" plugin code and usage in test templates
+* removal of "flow" feature (see [[deprecated features|Deprecated-Features]])
+* [[JSON-Adapter]] to use JSON data to feed templates instead of XML
+* [[JSON-Components]] support an alternative JSON syntax to declare XTiger components
+
+**Concerning external AXEL-FORMS repos** :
+
+* 'datalist' plugin to edit database keys (model `{ key : __aKey__, name : __aName__ }`) with option to create new keys
+* 'list' (or extended 'select') plugin to support multiple appearances and single or multiple selections (a-la-XForms), choice between native AXEL (current one), HTML popup list (select), radio buttons or check boxes
+* 'autofill' binding to retrieve record data associated with a key from a database and fill some target group of fields with that data (e.g. selecting a contact person and filling its first name, last name and company)
+
+## AXEL components overview
 
 **Synopsis** : `<xt:use types="plugin" param="filter=name">prompt</xt:use>`
 
@@ -31,23 +60,4 @@ Read the [[XTiger XML Specification|http://ssire.github.com/xtiger-xml-spec/]] t
 * [['interval'|The-'interval'-binding]] : constrain two dates to follow each other
 * [['conditional'|The-'conditional'-binding]] : constrain some fields to depend on the value of another field
 
-## In progress
-
-* group generic helper functions into a global **$axel** [wrapper object](Wrapped-set)
-* [[deprecated features|Deprecated-Features]] to make the library more lightweight and simpler to grasp
-* 'select' plugin with a [[data model|Ajax-List-Model]] parameter to initialize the list of options from an external url
-* [[iPad compatibility|iPad-Compatibility]] to improve user experience on iPad
-
-## Planned (but not started)
-
-* 'hidden' plugin (or filter?) to output constant hidden data like in HTML forms
-* better [[repeater|Better-Repeat]] 
-* better [['photo'|Better-Photo]] upload plugin
-* final [[Plugin-API]] (_$axel.plugin.register_, taking inspiration from [[x-tag|http://mozilla.github.com/x-tag/]])
-* final filter API (_$axel.filter.register_)
-* [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic, underscore and links 
-* [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
-* [[JSON-Adapter]] to use JSON data to feed templates instead of XML
-* [[JSON-Components]] support an alternative JSON syntax to declare XTiger components
-* migration of the AXEL officiel web site to Git Hub (via gh-pages branch to generate axel.github.com)
 
