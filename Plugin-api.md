@@ -1,8 +1,8 @@
-**Objective** : finalize API to create Javascript plugins (aka primitive editors) for AXEL
+> **Objective** : finalize API to create Javascript plugins (aka primitive editors) for AXEL
+> **Status** : AVAILABLE, since AXEL 1.3.0 (see final [[documentation|http://ssire.github.com/axel/docs/howto-plugins.html]])
+> **NOTE** : _$axel.plugin.register_ is inspired by Mozilla's [[x-tag|http://mozilla.github.com/x-tag/]] project
 
-**Status** : AVAILABLE, since AXEL 1.3.0 (see final [[documentation|http://ssire.github.com/axel/docs/howto-plugins.html]])
-
-**NOTE** : _$axel.plugin.register_ is inspired by Mozilla's [[x-tag|http://mozilla.github.com/x-tag/]] project
+## Discussion
 
 Anatomy of a plugin :
 
