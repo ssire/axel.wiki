@@ -6,6 +6,8 @@
 
 > **Note** : _$axel.plugin.register_ is inspired by Mozilla's [[x-tag|http://mozilla.github.com/x-tag/]] project
 
+> **Todo** : finalize event life cycle (se also the [['event'|The-'event'-filter]] filter)
+
 ## Discussion
 
 Anatomy of a plugin :
