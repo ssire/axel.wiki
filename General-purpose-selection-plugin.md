@@ -1,6 +1,30 @@
-## XML syntax to describe list of options in plugins
+## Activity infos
 
-**Objective** : to download the list of options for plugins such as 'select' from a web service specified by URL. One of the expected benefit is to decouple the declaration of selection list options from the template source, thus simplifying creation of generated list options.
+> **Objective** : extend 'select' plugin or create one or two alternative 'list' or 'datalist' plugins covering more use cases
+
+ > **Status** : brainstorming
+
+## Requirements
+
+Basically the goal is to select an option in a list of options. The selected option value is usually a key dissociated from the label used to display the option. 
+
+Some variations include : 
+
+1. manage several appearances a-la XForms (full, compact, minimal) 
+2. manage selection of single or multiple options 
+3. download the list of options / labels from an external URL
+4. provide keyboard shortcuts to filter out the list of choices
+5. support direct text entry to create new options ('datalist' HTML5 input)
+6. provide autocomplete feature coupled with a cache to incrementally download the list of available options
+
+Some related issues include :
+
+* syntactical (how to declare the variations)
+* visual appearance (popup list, radio button, check boxes, input field)  
+* communication protocols (3. and 6.)
+* code sharing (in case we create different plugins, they obviously share some code, notion of device ?) 
+
+## 3. Model initialization from external URL
 
 This feature would allow to replace something like :
 
