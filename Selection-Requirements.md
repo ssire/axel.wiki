@@ -54,7 +54,7 @@ Some use case may require the extra variants :
 1. include images / icons URLs to represent choices with an image
 2. replace option label with an arbitrary HTML snippet
 
-## Initialization of the list of options (3 and 4)
+## Initialization of the list of options (3 and 5)
 
 This applies to **closed list** and to **opened list** selection. 
 
