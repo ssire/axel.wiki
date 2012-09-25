@@ -12,32 +12,37 @@
 
 Anatomy of a plugin :
 
-* private methods and data depending on its nature (e.g. input device management if the plugin uses shared or private devices)
 * standard methods called from the AXEL engine (see Life cycle)
+* private methods and data depending on its nature (e.g. input device management if the plugin uses shared or private devices)
 * standard event handlers called from the AXEL engine (if we define an event based life cycle)
 
 In addition the plugin may use some AXEL services provided by the engine, such as :
 
 * unique identifier
 * parameter handling (parsing, initialization with default values, getting value)
+* option attribute handling (optionality)
+* filter association 
 
-We haven't defined yet standard mechanisms for the AXEL services. For instance we could an inheritance pattern to mutualize code.
+The choice is to dynamically create the plugin klass when refistering the plugin with :
+
+    $axel.plugin.register('name',  { flags }, { default parameters }, GeneratorFunction, PluginMixinCode)
 
 ## Life cycle
 
 Plugin instances are created/destroyed at specific time :
 
-* initial template transformation (AXEL engine : the generator)
-* creation of a new slice in a repeater (user interaction with repeat editor)
-* destruction of a slice in a repeater (user interaction with repeat editor)
-* creation of a new slice by loading XML data (AXEL engine : data loader)
-* destruction of a slice by loading XML data (_not yet implemented_)
+* initial template transformation : generator function, _onInit_, _onAwake_
+* creation of a new slice in a repeater (user interaction with repeat editor) : _onInit_ with an ultimate  _aRepeater_ argument, _onAwake_
+* creation of a new slice by loading XML data (AXEL engine : data loader) : same as above
+* destruction of a slice in a repeater (user interaction with repeat editor) : TO BE DONE
+* destruction of a slice by loading XML data : NOT IMPLEMENTED (that would allow to reload data several times with the same transformed template)
 
 In addition, some standard plugin methods are called when :
 
-* loading new XML data (AXEL engine : data loader)
-* serializing current XML data (AXEL engine : data serializer)
-* user input validation (triggered from the plugin itself)
+* loading new XML data : _onLoad_
+* serializing current XML data : _onSave_
+* user activation (switch from static view to edit view, same as focusing) : it is up to each plugin to set event callbacks in its _onAwake_ function
+* user input validation : it is currently up to each plugin, we recommend defining an _update_ method
 
 It is important to filter user input validation through standard methods to support the creation of filters to extend plugins.
 
