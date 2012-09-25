@@ -32,7 +32,7 @@ This discussion concerns the following plugins :
 
 The choice between the 'text' plugin or the 'input' plugin for opened list allows to choose between a document look or a form look.
 
-A strong use case for coupling list selection with free user input is to allow the creation of new database entries or the selection of existing ones. This can be coupled with a [['prefill' binding|Prefill-Binding]] that fetches the corresponding database entry into the document to avoid multiple inputs in case of transclusion (with live or dead copies).
+A strong use case for coupling list selection with free user input is to allow the creation of new database entries or the selection of existing ones. This can be coupled with an [['import' binding|Transclusion]] that fetches the corresponding database entry into the document to avoid multiple inputs in case of transclusion (with live or dead copies).
 
 ## Appearance and cardinality (1 and 2)
 
