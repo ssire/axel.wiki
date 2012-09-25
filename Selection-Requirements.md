@@ -12,13 +12,13 @@ Some variations include :
 
 1. manage several appearances a-la XForms
 2. manage selection of single or multiple options 
-3. download a static list of options from an external URL
-4. suggest some list of options from an external URL as user is typing
-5. provide keyboard shortcuts to filter out a long closed list of options
-6. support direct text entry to let user enter a new option
-7. output format variations 
+3. download the list of options from an external URL
+4. provide keyboard shortcuts to filter out a long list of options
+5. suggest some live list of options from an external URL as user is typing (~ 3 + 4)
+6. support free text entry to let user enter a new option
+7. output different formats (option value only and / or option label)
 
-Some related issues include :
+Other related issues include :
 
 * syntactical (how to declare the variations)
 * visual appearance (popup list, radio button, check boxes, input field)  
@@ -32,7 +32,7 @@ This discussion concerns the following plugins :
 
 The choice between the 'text' plugin or the 'input' plugin for opened list allows to choose between a document look or a form look.
 
-A strong use case for coupling list selection with free user input is to allow the creation of new database entries or the selection of existing ones. This can be coupled with a 'prefill' binding that retrieves the corresponding database entry and imports it into the document to avoid multiple inputs in the cases of transclusion (with live or dead copies).
+A strong use case for coupling list selection with free user input is to allow the creation of new database entries or the selection of existing ones. This can be coupled with a [['prefill' binding|Prefill-Binding]] that fetches the corresponding database entry into the document to avoid multiple inputs in case of transclusion (with live or dead copies).
 
 ## Appearance and cardinality (1 and 2)
 
