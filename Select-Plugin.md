@@ -6,6 +6,8 @@ See the [[analysis of selection requirements|Selection-Requirements]] when no ot
 
 Load data from external URL (see [[Option-list-format]]) discussion).
 
+Could be based on a [[prefill device|Prefill]] to share code with the 'prefill' filter.
+
 ### "appearance", "cardinality" and "layout" parameters
 
 * `appearance=native|compact|full`
@@ -24,7 +26,7 @@ Customize serialization format.
 
 By defaut `xvalue=#text;xlabel=-`.
 
-Note: this parameters may be used with the 'link' plugin and with 'autocomplete' and 'prefill' filters, sahre code at the mixin level if possible with flags passed to _$axel.plugin|filter.register_.
+Note: this parameters may be used with the 'link' plugin and with 'autocomplete' and 'prefill' filters, share code at the mixin level if possible with flags passed to _$axel.plugin|filter.register_.
 
 
 
