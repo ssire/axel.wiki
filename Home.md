@@ -11,7 +11,7 @@ _[[AXEL latest version|http://ssire.github.com/axel]] is in bold_
 * 1.3.? : $axel().serialize function to serialize as XML a sub-tree extracted as a wrapped-set
 * 1.3.? : $axel().load( xml_string | URL ) function to dynamically load XML data into a sub-tree
 * 1.3.? : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
-* 1.3.? : 'select' plugin with a [[model="url"|Ajax-List-Model]] parameter to initialize the list of options from an external url
+* 1.3.? : [[better 'select' plugin|General-purpose-selection-plugin]]
 
 ### To be planned
 
