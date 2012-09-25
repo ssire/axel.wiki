@@ -82,11 +82,11 @@ For an autocomplete list :
 
 NOTE : using the syntax above it remains easy to change between a prefilled list of options and a closed list by changing the _types_ attribute to `select` and by changing the expression _filter=prefill;prefill_URL=_ by the expression `model=` in the _param_ attribute.
 
-## Showing keyboard input (requirement 4, 5 and 6)
+## Keyboard input feedback (requirement 4, 5 and 6)
 
 This is implicit when using an **opened list** as the plugin shows a text entry when selecting/typing a new value.
 
-When using a **closed list** with the 'select' plugin, we suggest to limit filtering to one letter prefix (for instance to sort a list of countries by their first letter), or to ngrams using a timeout to reset the ngram input.
+When using a **closed list** with the 'select' plugin, we suggest to limit filtering to one letter prefix (for instance to sort a list of countries by their first letter), or to ngrams using a timeout to reset the ngram input, thus there would be no keyboard output.
 
 Sample syntax :
 
@@ -121,14 +121,14 @@ TODO: define a parameter to select between variants ?
 
 ### Free user input
 
-This applies to opened list selections.
+This applies to opened list selections (hence with 'prefill' or 'autocomplete' filters).
 
-In that case we cannot only output the selected value. This is because when users create new options they will most likely edit the label associated with the key represented by the option's value. In that case the key will not exist and should be set to a conventional value usch as '-1'.
+In that case we cannot only output the selected value. This is because when users create new options they will most likely edit the label associated with the key represented by the option's value. In that case the key will not exist and should be set to a conventional value usch as `-1`.
 
-We propose two parameters to give template authors full control over the XML output vocabulary :
+We propose two parameters to give template authors full control over the XML output vocabulary (examples given with _prefill_ filter) :
 
-* the **xlabel** parameter to define how to ouput the label part of the selected option
-* the **xvalue** parameter to define how to output the value part of the selected option
+* the **prefill_xlabel** parameter to define how to ouput the label part of the selected option
+* the **prefill_xvalue** parameter to define how to output the value part of the selected option
 
 Both parameter's value would follow the same conventions :
 
@@ -140,7 +140,7 @@ Both parameter's value would follow the same conventions :
 So for instance : 
 
     <xt:use types="input" label="Company"
-      param="filter=prefil;prefill_URL=/prefill/companies;xlabel=#text;xvalue=@Key"/>    
+      param="filter=prefil;prefill_URL=/prefill/companies;prefill_xlabel=#text;prefill_xvalue=@Key"/>    
 
 Would generate for a selection of "ibm" in the prefill list of options :
 
