@@ -27,15 +27,15 @@ The current implementation dynamically creates the plugin class when registering
 
     $axel.plugin.register('name',  { flags }, { default parameters }, GeneratorFunction, PluginMixinCode)
 
-NOTE: an variant would be to dynamically create a plugin class for each plugin insertion in the template document (?) that would allow for instance to share the parameter values at the class level (lower memory footprint instead of the instance level)
+NOTE: an variant would be to dynamically create a plugin class for each plugin insertion in the template document; that would allow for instance to share the parameter values at the class level (the _prototype_ object) instead of the instance level (the _this_ object) to have a lower memory footprint.
 
 ## Life cycle
 
 Plugin instances are created/destroyed at specific time :
 
-* initial template transformation : generator function, _onInit_, _onAwake_
-* creation of a new slice in a repeater (user interaction with repeat editor) : _onInit_ with an ultimate  _aRepeater_ argument, _onAwake_
-* creation of a new slice by loading XML data (AXEL engine : data loader) : same as above
+* initial template transformation : generator function, _onInit_
+* creation of a new slice in a repeater (user interaction with repeat editor) : _onInit_ with an ultimate  _aRepeater_ argument
+* creation of a new slice by loading XML data (AXEL engine : data loader) : _onInit_ with an ultimate  _aRepeater_ argument
 * destruction of a slice in a repeater (user interaction with repeat editor) : TO BE DONE
 * destruction of a slice by loading XML data : NOT IMPLEMENTED (that would allow to reload data several times with the same transformed template)
 
@@ -75,6 +75,10 @@ If triggering event then what is the best strategy :
 As an illustration of scenario 2, we could write :
 
     <xt:repeat minOccurs="0" maxOccurs="*" label="Section" param="events=duplicate remove">
+
+As an illustration of scenario 3, we could write :
+
+    <xt:repeat minOccurs="0" maxOccurs="*" label="Section" param="filter=event;event_conditions=duplicate remove">
 
 There are potentially other interesting events in template document life cycle :
 
