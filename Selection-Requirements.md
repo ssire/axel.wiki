@@ -1,6 +1,6 @@
 ## Activity infos
 
-> **Objective** : extend 'select' plugin or create one or two alternative 'list' or 'datalist' plugins covering more use cases
+> **Objective** : understand use cases for selection requirements to decide how they can be covered with the existing plugins, filters and devices
 
  > **Status** : BRAINSTORMING
 
