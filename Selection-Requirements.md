@@ -1,12 +1,12 @@
 ## Activity infos
 
-> **Objective** : understand requirements for selection to find optimum plugins, filters and devices architecture for best coverage
+> **Objective** : understand general requirements for user's selection of options in list; find optimum plugins, filters and devices architecture for best coverage
 
  > **Status** : BRAINSTORMING
 
 ## Requirements
 
-Basically the goal is to select an option in a list of options. The selected option value is usually a key dissociated from the label used to display the option. The list of options may be pre-defined (**closed list** selection) or opened to free user input (**opened list** selection). The second case blurs the difference between selecting an option in a list and suggesting some inputs on a text entry field.
+The user's task is to select an option in a list of options. The selected option value is usually a key dissociated from the label used to display the option. The list of options may be pre-defined (**closed list** selection) or opened to free user input (**opened list** selection). The opened list case blurs the difference between selecting an option in a list and suggesting some inputs on a text entry field which is required to enter free input.
 
 Some variations include : 
 
