@@ -6,7 +6,7 @@
 
 ## Requirements
 
-Basically the goal is to select an option in a list of options. The selected option value is usually a key dissociated from the label used to display the option. The list of options may be pre-defined (**closed list** selection) or opened to new user input (**opened list** selection). The second case blurs the difference between selecting an option in a list and suggesting some inputs on a text entry field.
+Basically the goal is to select an option in a list of options. The selected option value is usually a key dissociated from the label used to display the option. The list of options may be pre-defined (**closed list** selection) or opened to free user input (**opened list** selection). The second case blurs the difference between selecting an option in a list and suggesting some inputs on a text entry field.
 
 Some variations include : 
 
@@ -14,14 +14,9 @@ Some variations include :
 2. manage selection of single or multiple options 
 3. download a static list of options from an external URL
 4. suggest some list of options from an external URL as user is typing
-5. provide keyboard shortcuts to filter out a static list of options
+5. provide keyboard shortcuts to filter out a long closed list of options
 6. support direct text entry to let user enter a new option
-
-Extra variations include : 
-
-1. include images / icons URLs to represent choices with an image
-2. replace option label with an arbitrary HTML snippet
-3. using JSON for list of options representation
+7. output format variations 
 
 Some related issues include :
 
@@ -37,6 +32,8 @@ This discussion concerns the following plugins :
 
 The choice between the 'text' plugin or the 'input' plugin for opened list allows to choose between a document look or a form look.
 
+A strong use case for coupling list selection with free user input is to allow the creation of new database entries or the selection of existing ones. This can be coupled with a 'prefill' binding that retrieves the corresponding database entry and imports it into the document to avoid multiple inputs in the cases of transclusion (with live or dead copies).
+
 ## Appearance and cardinality (1 and 2)
 
 This applies only to **closed list** selection (implemented in the 'select' plugin).
@@ -50,23 +47,22 @@ Sample syntax :
 * full and single : radio buttons (horizontal layout)
 * full and multiple : check boxes (horizontal layout)
 
-Maybe a third parameter layout=horizontal|vertical|columns could be use to generate different layouts for the full appearance.
+A parameter `layout=horizontal|vertical|columns` can specify different layouts for the full appearance.
+
+Some use case may require the extra variants : 
+
+1. include images / icons URLs to represent choices with an image
+2. replace option label with an arbitrary HTML snippet
 
 ## Initialization of the list of options (3 and 4)
 
 This applies to **closed list** and to **opened list** selection. 
 
-We must defined an [[option list|Option-List-Format]] data format. 
+The first issue is to define an [[option list data format|Option-List-Format]]. 
 
-Data retrieved with this format could then be used :
+The second issue is to declare the external URL. 
 
-1. for inline declaration of the list of options 
-2. for retrieving the list of options from an external URL (prefill)
-3. to retrieve the list of options incrementally from an external URL (autocomplete)
-
-### Initialization from external web service (requirement 3)
-
-Sample syntax (the name of the parameter, _model_, is taken from the notion of binding a control to a model in XForms_) :
+For the **closed list** implemented with the 'select' plugin, we suggest to use a model parameter (the name of the parameter, _model_, is taken from the notion of binding a control to a model in XForms_) :
 
     <xt:use types="select" param="model=/belgique/provinces"/>
 
@@ -74,54 +70,38 @@ where _/belgique/province_ would be the address of a web service returning the l
 
 Download should start at template transformation. If it is asynchronous (best to improve user experience), then the plugin should manage an "initialization in progress" state to inform the user in case the options are not yet available.
 
-### Initialization from external web service (caching model, requirement 6)
+For the **opened list**, as it uses a filter, the natural parameter name for the external URL comes from the filter name.
 
-In that case, the plugin would manage an associated input field to allow the user to enter some characters. These characters would be sent to a webservice that would return the corresponding matches. 
+For a openend list with a prefilled list of options :
 
-Sample syntax :
+    <xt:use types="input" label="Profession" param="filter=prefill;prefill_URL=/prefill/job"/>
 
-    <xt:use types="text" param="autocomplete=/autocomplete/companies"/>
+For an autocomplete list : 
 
-The presence of the _autocomplete_ param would imply _appearance=native;cardinality=single_, it would imply the presence of a text input field to enter the keyboard prefix. For that reason, maybe it is preferrable to use a different plugin name such as :
+    <xt:use types="text" param="filter=autocomplete;autocomplete_URL=/autocomplete/companies"/>
 
-    <xt:use types="datalist" param="model=/autocomplete/companies"/>
+NOTE : using the syntax above it remains easy to change between a prefilled list of options and a closed list by changing the _types_ attribute to `select` and by changing the expression _filter=prefill;prefill_URL=_ by the expression `model=` in the _param_ attribute.
 
-Note that for performances reasons, the plugin would maintain a cache to avoid too much load on the server. This is common to the 'autocomplete' filter and for that reason it should reuse the 'autocomplete' device and its autocomplete protocol.
+## Showing keyboard input (requirement 4, 5 and 6)
 
-In that case we should also define if the user would be allow to enter a non recognized name or not, that would be useful for instance to create new data base record entries (see requirements 5). 
+This is implicit when using an **opened list** as the plugin shows a text entry when selecting/typing a new value.
 
-## Incremental keyboard filtering (4 and 6)
-
-This is implicit then using am autocomplete field (requirement 6), however when using a pre-defined limited list of options, how to display the current keyboard prefix without the presence of a text input field ?
-
-On suggestion is to limit filtering to one letter prefix (for instance to sort a list of countries by their first letter), or to ngrams using a timeout to reset the ngram input.
+When using a **closed list** with the 'select' plugin, we suggest to limit filtering to one letter prefix (for instance to sort a list of countries by their first letter), or to ngrams using a timeout to reset the ngram input.
 
 Sample syntax :
 
     <xt:use types="select" param="model=/models/countries" param="keyacceleration=true"/>
 
-## Direct text entry (requirement 5)
+## Output format variations (requirement 7)
 
-In that case the field is equivalent to a 'text' entry with an 'autocomplete' filter :
+In the most simple case (like current 'select'), the output is a text string representing the current value of the selected option. But how to handle :
 
-    <xt:use types="text" param="filter=autocomplete;autocomplete_URL=/autocomplete/companies"/>
-
-or if we want a form look and feel, we may use an 'input' plugin with a 'text' type :
-
-    <xt:use types="input" param="type=text;filter=autocomplete;autocomplete_URL=/autocomplete/companies"/>
-
-Do we need to create a specific purpose 'datalist' plugin ?
-
-    <xt:use types="datalist" param="model=/autocomplete/companies"/>
-
-## Output format (requirement 2 and 5)
-
-In the most simple case (like current 'select'), the output is a text string representing the current value of the selected option. But what to output if :
-
-* there are multiple selections
-* the user is allowed to create new options
+* multiple selections
+* free user input
 
 ### Multiple selections (requirement 2)
+
+This only applies to closed list selection (the other types of multiple selections would be managed via an `xt:repeat`).
 
 One solution is to output a list with a pre-defined separator that can default to " " (space) as with XForms. So for instance : 'peperroni mushrooms garlic' (or '1 4 5')
 
@@ -137,33 +117,35 @@ Would generate:
     <Flavor>4</Flavor>
     <Flavor>5</Flavor>
 
-### User allowed to create new options
+TODO: define a parameter to select between variants ?
 
-In that case we cannot only output the selected value, since users cab create new option labels. That supposes the output model is dual: the selected value and the selected label.
+### Free user input
 
-A flexible solution is to consider that in that case the selection plugin generates a string value containing to the selected option label, and an attribute with a default name set to 'Key' containing the selected option value or -1 if it is a new user edited option.
+This applies to opened list selections.
 
-So for instance :
+In that case we cannot only output the selected value. This is because when users create new options they will most likely edit the label associated with the key represented by the option's value. In that case the key will not exist and should be set to a conventional value usch as '-1'.
 
-    <xt:use types="datalist" label="Company" param="model=/autocomplete/companies"/>    
+We propose two parameters to give template authors full control over the XML output vocabulary :
 
-Could output :
+* the **xlabel** parameter to define how to ouput the label part of the selected option
+* the **xvalue** parameter to define how to output the value part of the selected option
+
+Both parameter's value would follow the same conventions :
+
+* `-` would mean no output
+* `#text` would mean to output current value as text (could be set only on one of both)
+* `Name` would mean to output current value inside a `<Name>` element
+* `@Name` would mean to output current value inside a `Name` attribute in the current label
+
+So for instance : 
+
+    <xt:use types="input" label="Company"
+      param="filter=prefil;prefill_URL=/prefill/companies;xlabel=#text;xvalue=@Key"/>    
+
+Would generate for a selection of "ibm" in the prefill list of options :
 
     <Company Key="7">ibm</Company>
 
-Or with an unkown company label text entry : 
+And it would generate for a free user entry "oppidoc" :
 
     <Company Key="-1">oppidoc</Company>
-
-And :
-
-    <xt:use types="datalist" label="societe" param="model=/autocomplete/companies;attribute=clef"/>    
-
-Could output :
-
-    <societe clef="7">ibm</societe>
-
-We could also define a more exhaustive output grammar using a _label_ and a _value_ attribute to precisely define the XML output. For instance `param=label=Company;key=@Key` would be equivalent to the first example, while `param=label=Label;key=Key` would generate :
-
-
-
