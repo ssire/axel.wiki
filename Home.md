@@ -29,7 +29,7 @@ _[[AXEL latest version|http://ssire.github.com/axel]] is in bold_
 **Concerning external AXEL-FORMS repos** :
 
 * 'list' plugin compatible with 'prefill' and 'autocomplete' filters
-* 'import' binding to retrieve record data associated with a key from a database and fill some target group of fields with that data (e.g. selecting a contact person and filling its first name, last name and company)
+* [['import' binding|Transclusion]] to retrieve record data associated with a key from a database and fill some target group of fields with that data (e.g. selecting a contact person and filling its first name, last name and company)
 
 ## AXEL components overview
 
