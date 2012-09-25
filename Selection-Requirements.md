@@ -1,21 +1,21 @@
 ## Activity infos
 
-> **Objective** : understand use cases for selection requirements to decide how they can be covered with the existing plugins, filters and devices
+> **Objective** : understand requirements for selection to find optimum plugins, filters and devices architecture for best coverage
 
  > **Status** : BRAINSTORMING
 
 ## Requirements
 
-Basically the goal is to select an option in a list of options. The selected option value is usually a key dissociated from the label used to display the option. 
+Basically the goal is to select an option in a list of options. The selected option value is usually a key dissociated from the label used to display the option. The list of options may be pre-defined (**closed list** selection) or opened to new user input (**opened list** selection). The second case blurs the difference between selecting an option in a list and suggesting some inputs on a text entry field.
 
 Some variations include : 
 
-1. manage several appearances a-la XForms (compact, full) 
+1. manage several appearances a-la XForms
 2. manage selection of single or multiple options 
-3. download the list of options / labels from an external URL
-4. provide keyboard shortcuts to filter out the list of options
-5. support direct text entry to create new options ('datalist' HTML5 input)
-6. provide autocomplete feature coupled with a cache to incrementally download the list of available options
+3. download a static list of options from an external URL
+4. suggest some list of options from an external URL as user is typing
+5. provide keyboard shortcuts to filter out a static list of options
+6. support direct text entry to let user enter a new option
 
 Extra variations include : 
 
@@ -27,12 +27,21 @@ Some related issues include :
 
 * syntactical (how to declare the variations)
 * visual appearance (popup list, radio button, check boxes, input field)  
-* communication protocols (3. and 6.)
+* communication protocols
 * code sharing (in case we create different plugins, they obviously share some code) 
+
+This discussion concerns the following plugins :
+
+* **closed list** selections => the [['select' plugin|Select-Plugin]]
+* **opened list** selections => the 'text' plugin or the 'input' plugin augmented with a [['prefill' filter|Prefill]] or an [['autocomplete' filter|Autocomplete]].
+
+The choice between the 'text' plugin or the 'input' plugin for opened list allows to choose between a document look or a form look.
 
 ## Appearance and cardinality (1 and 2)
 
-We could use two parameters like that :
+This applies only to **closed list** selection (implemented in the 'select' plugin).
+
+Sample syntax :
 
     <xt:use types="select" param="appearance=native|compact|full;cardinality=single|multiple" ... >
 
@@ -43,53 +52,17 @@ We could use two parameters like that :
 
 Maybe a third parameter layout=horizontal|vertical|columns could be use to generate different layouts for the full appearance.
 
-## Option initialization (3 and 6)
+## Initialization of the list of options (3 and 4)
 
-It is currently only possible to declare the list of available options inline, for instance :
+This applies to **closed list** and to **opened list** selection. 
 
-    <xt:use types="select" label="Province" default="Anvers" values="1 2 3 4 ... 9 10"
-      i18n="Anvers Brabant\ flamand Brabant\ wallon Fladre-Occidentale ... Luxembourg Namur"/>
+We must defined an [[option list|Option-List-Format]] data format. 
 
-Some other possibilities include :
+Data retrieved with this format could then be used :
 
-1. use different syntax for declaration of options
-2. use a _model=src_ parameter to retrieve the list of options from an external URL / web service
-3. use a _autocomplete=src_ parameter to retrieve the list of options using an autocomplete protocol
-
-### Option declaration syntax
-
-We can pick up a generic format [taking inspiration from XForms](http://en.wikibooks.org/wiki/XForms/Select), such as (using the same example as above) :
-
-    <xt:use types="select" label="Province">   
-      <select default="1">
-        <item >
-          <label>Anvers</label>
-          <value>1</value>
-        </item>
-        <item>
-          <label>Brabant\ flamand</label>
-          <value>2</value>
-        </item>
-        ...
-        <item>
-          <label>Namur</label>
-          <value>10</value>
-        </item>
-      </select>
-    </xt:use>
-
-Or we may consider a more compact HTML select format:
-
-    <xt:use types="select" label="Province">
-      <select>
-        <option value="1" checked="true">Anvers</option>
-        <option value="2">Anvers</option>
-        ...
-        <option value="10">Namur</option>
-      </select>
-    </xt:use>
-
-Note that in the case of the HTML select format, we may eventually consider directly initializing the innerHTML of the control to the data model representation. However this is quite limited since HTML option element only accepts plain text content (see the extra variations 1-2 above).
+1. for inline declaration of the list of options 
+2. for retrieving the list of options from an external URL (prefill)
+3. to retrieve the list of options incrementally from an external URL (autocomplete)
 
 ### Initialization from external web service (requirement 3)
 
@@ -107,7 +80,7 @@ In that case, the plugin would manage an associated input field to allow the use
 
 Sample syntax :
 
-    <xt:use types="select" param="autocomplete=/autocomplete/companies"/>
+    <xt:use types="text" param="autocomplete=/autocomplete/companies"/>
 
 The presence of the _autocomplete_ param would imply _appearance=native;cardinality=single_, it would imply the presence of a text input field to enter the keyboard prefix. For that reason, maybe it is preferrable to use a different plugin name such as :
 
@@ -191,8 +164,6 @@ Could output :
     <societe clef="7">ibm</societe>
 
 We could also define a more exhaustive output grammar using a _label_ and a _value_ attribute to precisely define the XML output. For instance `param=label=Company;key=@Key` would be equivalent to the first example, while `param=label=Label;key=Key` would generate :
-
-
 
 
 
