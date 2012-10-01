@@ -1,10 +1,8 @@
-The [[XTiger XML Specification|http://ssire.github.com/xtiger-xml-spec/]] describes the document template syntax.
+AXEL is a Javascript library that turns document templates into XML authoring applications that run in the browser. Read the [[XTiger XML Specification|http://ssire.github.com/xtiger-xml-spec/]] to learn the document template syntax. Read the [[architecture overview|Architecture]] page to get an introduction to AXEL Javascript code organization. 
 
 ## AXEL Roadmap
 
-_[[AXEL latest version|http://ssire.github.com/axel]] is in bold_
-
-### Current planning 
+### Current planning (_AXEL [[latest version|http://ssire.github.com/axel]] number in bold_)
 
 * **1.3.0** : suppression of service API and services, introduction of [$axel() wrapped set](Wrapped-set) function, introduction of [['event' filter|The-'event'-filter]], finalization of [[$axel.plugin object|Plugin-API]]  to register and write plugins, better [[iPad compatibility|iPad-Compatibility]]
 * 1.3.1 : finalization of [[$axel.filter object|Filter-API]] to register and write plugins
