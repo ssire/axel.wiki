@@ -31,7 +31,10 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 
 ## AXEL components overview
 
-**Synopsis** : `<xt:use types="plugin" param="filter=name">prompt</xt:use>`
+**Synopsis** 
+
+    <xt:use types="plugin" param="filter=name">prompt</xt:use>
+    <xt:attribute types="plugin" param="filter=name">default</xt:use>
 
 ### Primitive editors (`types="plugin"`)
 
