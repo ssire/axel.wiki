@@ -4,8 +4,6 @@
 
 > **Status** : AVAILABLE as _$axel.filter_ object, since AXEL 1.3.1 (see final [[documentation|http://ssire.github.com/axel/docs/howto-filters.html]])
 
-> **Note** : to be exposed as _$axel.filter_
-
 ## Discussion
 
 ### Filter parameters
