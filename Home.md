@@ -2,7 +2,7 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 
 ## AXEL Roadmap
 
-### Current planning (_AXEL [[latest version|http://ssire.github.com/axel]] number in bold_)
+### Current planning (AXEL [[latest version|http://ssire.github.com/axel]] number in bold)
 
 * 1.3.0 : suppression of service API and services, introduction of [[$axel() wrapped set|Wrapped-set]] function, introduction of [['event' filter|The-'event'-filter]], finalization of [[$axel.plugin object|Plugin-API]]  to register and write plugins, better [[iPad compatibility|iPad-Compatibility]]
 * **1.3.1** : finalization of [[$axel.filter object|Filter-API]] to register and write plugins
