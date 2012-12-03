@@ -2,7 +2,7 @@
 
 > **Objective** :  finalize a filter API to create Javascript filters
 
-> **Status** : IN PROGRESS
+> **Status** : AVAILABLE as _$axel.filter_ object, since AXEL 1.3.1 (see final [[documentation|http://ssire.github.com/axel/docs/howto-filters.html]])
 
 > **Note** : to be exposed as _$axel.filter_
 
@@ -12,7 +12,7 @@
 
 Each filter extends its attached plugin instance. Each filter define some parameters with default values, where to store these default values ?
 
-That would be nice to declare them while registering the filter as for _$axel.plugin.register) :
+That would be nice to declare them while registering the filter as for _$axel.plugin.register_) :
 
     $axel.filter.register('name', { default parameters }, FilterMixinCode )
 
@@ -22,6 +22,6 @@ The association between a filter and a plugin class must be declare somewhere. T
  
     $axel.filter.applyTo( { 'filter' : 'plugin' } )
 
-Current approach defines a filter as a mixin. The mixin is applied to each plugin instance by extending the _this_ object. A potential optimization would be to apply the mixin to the plugin instance prototype. That woul require to generate a plugin class for each plugin declaration in a template which is currently not the case since there is a plugin class for each document.
+The filter mixin is applied to the plugin instance prototype. Consequently there is a plugin instance prototype for each combination of plugin type and filter chain. This is the most memory occupation optimum solution.
 
 
