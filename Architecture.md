@@ -14,7 +14,7 @@ Each plugin has to register to the `$axel.plugin` with a unique identifier as ex
 
 ## The filter module
 
-Each filter has to register to the `$axel.filter` with a unique identifier as explained in the filter documentation (to be updated soon).
+Each filter has to register to the `$axel.filter` with a unique identifier as explained in the [filter documentation](http://ssire.github.com/axel/docs/howto-filters.html).
 
 ## The wrapped set
 
