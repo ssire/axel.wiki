@@ -26,7 +26,7 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 
 **Concerning external AXEL-FORMS repos** :
 
-* 'list' plugin compatible with 'prefill' and 'autocomplete' filters
+* 'list' plugin compatible with 'prefill' and 'autocomplete' filters (that seems to be redundant with the improved 'select' plugin in 1.3.y)
 * [['import' binding|Transclusion]] to retrieve record data associated with a key from a database and fill some target group of fields with that data (e.g. selecting a contact person and filling its first name, last name and company)
 * [['unique' binding|Unique-Binding]] 
 
