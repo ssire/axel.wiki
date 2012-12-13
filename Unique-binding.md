@@ -2,7 +2,7 @@
 
 Host(s) : `data-binding="unique" data-variable="varname" [data-unique-scope="selector"]`
 
-The `data-binding` must be declared on each editor to be included in a set (**uniqueness constraint**). It will check that every editor has a value different than the others. 
+The `data-binding` must be declared on each editor to be included in a set (this is a **uniqueness constraint**). It will check that every editor has a value different than the others. 
 
 The set is composed of all the editors hosting a unique binding sharing the same key.
 
