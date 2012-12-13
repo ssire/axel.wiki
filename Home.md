@@ -60,6 +60,9 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 ### Bindings (`data-binding="name"`) [**external AXEL-FORMS repos**]
 
 * [['interval'|The-'interval'-binding]] : constrain two dates to follow each other
-* [['conditional'|The-'conditional'-binding]] : constrain some fields to depend on the value of another field
+* [['conditional'|The-'conditional'-binding]] : hide / show fields depending on other fields values
+* The [['unique' binding|Unique-Binding]] : uniqueness constraint
+* The [['regexp' binding|Regexp-Binding]] : regexp validation 
+* The [['blacklist' binding|Blacklist-Binding]] : excludes some values from input value space
 
 
