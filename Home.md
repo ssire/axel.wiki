@@ -47,7 +47,8 @@ AXEL and AXEL-FORMS together allow to create form-based applications. It offers 
 * 'select' : selection list 1 among n
 * 'photo' : photo upload dialog
 * 'file' : file (currently PDF) upload dialog [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
-* 'input' : native HTML input field for forms (input, checkbox, radio button) [**external AXEL-FORMS repos**]
+* 'choice' : native HTML select / option field for forms [part of **AXEL-FORMS**]
+* 'input' : native HTML input field for forms (input, checkbox, radio button) [part of **AXEL-FORMS**]
 
 ### Filters (`param="filter=name"`)
 
@@ -68,9 +69,9 @@ AXEL and AXEL-FORMS together allow to create form-based applications. It offers 
 * [['regexp'|Regexp-Binding]] : regexp validation 
 * [['blacklist'|Blacklist-Binding]] : excludes some values from input value space
 
-### Commands (`data-binding="name"`) [part of **AXEL-FORMS**]
+### Commands (`data-command="name"`) [part of **AXEL-FORMS**]
 
-* [['submit'|The-'template'-command]] : in-place loading and transformation of an XTiger XML template (to create an editor)
+* [['template'|The-'template'-command]] : in-place loading and transformation of an XTiger XML template (to create an editor)
 * [['submit'|The-'submit'-command]] : classical form submission with an editor's content
 * [['save'|The-'save'-command]] : create a button to save an editor's content to a server with XHR
 * [['dump'|The-'dump'-command]] : create a button to dump an editor's content (to XML)
