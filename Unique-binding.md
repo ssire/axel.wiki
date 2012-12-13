@@ -1,16 +1,15 @@
 **SYNOPSIS**
 
-Host : `data-binding="unique" data-variable="varname"`
+Host(s) : `data-binding="unique" data-variable="varname" [data-unique-scope="selector"]`
 
-Targets : `data-unique-set="varname"`
+The `data-binding` must be declared on each editor to be included in a set (**uniqueness constraint**). It will check that every editor has a value different than the others. 
 
-The host defines the scope (containment) for the targets ? 
+The set is composed of all the editors hosting a unique binding sharing the same key.
 
-The binding ensures that no two editors designed as targets share the same value. 
+When `data-unique-scope` is defined the set is restricted to editors located under a common root identified by the selector. The common root is the first ancestor of each editor matching the selector. The selector expression for each editor host should point to the same common root. This mechanism allows to declare repeated unique sets.
 
-## Open issues
+The unique binding extends the host editor with an _isValid_ function that returns true if the editor's value is unique. It can be used to validate a form before submission.
 
-How to validate this binding before submitting ?
+## Opened Issues
 
-* binding could call setValid() function of target editors to return false on error
-* submission action would collate isValid() flags from editors
+Track axel-cut, axel-pasted and axel-removed events (see the ['event' filter](The-%27event%27-filter)) to dynamically maintain the uniqueness constraint.
