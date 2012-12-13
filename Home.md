@@ -40,6 +40,8 @@ AXEL and AXEL-FORMS together allow to create form-based applications. It offers 
     <xt:use types="plugin" param="filter=name">prompt</xt:use>
     <xt:attribute types="plugin" param="filter=name">default</xt:attribute>
 
+Try the [demonstration editor](http://ssire.github.com/axel/editor/editor.xhtml) to test most of these plugins and get some examples of use.
+
 ### Primitive editors (`types="plugin"`)
 
 * 'text' : basic text entry field
