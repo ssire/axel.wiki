@@ -10,14 +10,15 @@ Done :
 
 To be done :
 
-* 'axel-duplicate' : editor has been created as a consequence of a new slice creation (user clicked +)
+* 'axel-duplicate' : editor has been created as a consequence of a new slice creation (user clicked + or XML data was loaded - to be decided -)
 * 'axel-paste' : editor has been pasted
 * 'axel-cut' : editor has been removed from the tree but kept for later reuse 
 * 'axel-remove' : editor has been definitively removed from DOM tree
-* 'axel-load' : editor's content has been changed as a consequence of loading XML data
-* 'axel-ready' : editor has been created and its DOM is inserted into the document
 
-Question
+To be fully specified and done :
+
+* 'axel-load' : editor's content has been changed as a consequence of loading XML data
+* 'axel-ready' : a template has been transformed its DOM is available into the page
 
 ## Implementation
 
