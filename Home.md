@@ -13,7 +13,7 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 * 1.3.y : improved [['select' plugin|Select-Plugin]] according to the [[selection requirements|Selection-Requirements]]
 * 1.3.y : operational [['autocomplete' filter|Autocomplete]] and [['prefill' filter|Prefill]] according to the [[selection requirements|Selection-Requirements]]  
 
-### To be planned
+### Proposals
 
 * extension of `<xt:use label="name"/>` to `<xt:use label="name.classname"/>` to support class name disjunction in templates targeted at HTML (e.g. documentation or specification template) 
 * [[Rich-Text-Filter]] compatible with 'content' plugin to display menu with buttons for at least bold, italic, underscore and links 
