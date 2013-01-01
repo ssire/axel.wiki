@@ -4,17 +4,18 @@ Developers that want to extend AXEL must use the `$axel` object :
 
 - `$axel.plugin` : module that manages plugins (registration)
 - `$axel.filter` : module that manages filters (registration)
-- `$axel.binding` : module that manages binding (registration) [**external AXEL-FORMS project**]
+- `$axel.binding` : module that manages bindings (registration) (see [AXEL-FORMS](https://github.com/ssire/axel-forms/wiki))
+- `$axel.command` : module that manages commands (registration) (see [AXEL-FORMS](https://github.com/ssire/axel-forms/wiki))
 
 Each module is also reflected in the source code tree as a `src/{name}` folder where _name_ is the module name.
 
 ## The plugin module
 
-Each plugin has to register to the `$axel.plugin` with a unique identifier as explained in the [plugin documentation](http://ssire.github.com/axel/docs/howto-plugins.html).
+Each plugin has to register to the `$axel.plugin` with a unique identifier as explained in the [plugin documentation](http://ssire.github.com/axel/docs/howto-plugins.html). You can get the list of registered plugins with `$axel.plugin.list()`.
 
 ## The filter module
 
-Each filter has to register to the `$axel.filter` with a unique identifier as explained in the [filter documentation](http://ssire.github.com/axel/docs/howto-filters.html).
+Each filter has to register to the `$axel.filter` with a unique identifier as explained in the [filter documentation](http://ssire.github.com/axel/docs/howto-filters.html). You can get the list of registered plugins with `$axel.filter.list()`.
 
 ## The wrapped set
 
