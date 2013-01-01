@@ -59,14 +59,9 @@ Try the [demonstration editor](http://ssire.github.com/axel/editor/editor.xhtml)
 * 'video' : interprets input as a YouTube video URL
 * [['event'|The-'event'-filter]] : trigger editing life cycle events to attach Javascript callbacks
 
-### Bindings (`data-binding="name"`) 
-
-s*ee [AXEL-FORMS](https://github.com/ssire/axel-forms/wiki)
-
-### Commands (`data-command="name"`)
+### Bindings or Commands
 
 see [AXEL-FORMS](https://github.com/ssire/axel-forms/wiki)
-
 
 
 
