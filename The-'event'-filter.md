@@ -44,7 +44,7 @@ Should 'axel-hide-slice' precedes 'axel-remove' ?
 
 ## Synopsis
 
-XTiger XML tempalate :
+XTiger XML template :
 
     <span id="number"><xt:use types="text" label="Number" param="filter=event">-</xt:use></span>
 
