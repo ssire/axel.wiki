@@ -24,6 +24,7 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 * removal of "flow" feature (see [[deprecated features|Deprecated-Features]])
 * [[JSON-Adapter]] to use JSON data to feed templates instead of XML
 * [[JSON-Components]] support an alternative JSON syntax to declare XTiger components
+* support `<xt:import src="url"/>` tag to import XTiger libraries as per the original [XTiger specification](http://www.w3.org/Amaya/Templates/XTiger-spec.html#L1373)
 
 ### Related Projects
 
