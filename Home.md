@@ -5,12 +5,14 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 ### Current planning ([[latest version|http://ssire.github.com/axel]] number in bold)
 
 * 1.3.0 : suppression of service API and services, introduction of [[$axel() wrapped set|Wrapped-set]] function, introduction of [['event' filter|The-'event'-filter]], finalization of [[$axel.plugin object|Plugin-API]]  to register and write plugins, better [[iPad compatibility|iPad-Compatibility]]
-* **1.3.1** : finalization of [[$axel.filter object|Filter-API]] to register and write plugins
-* 1.3.2 : implement full [[life cycle events|The-'event'-filter]]
-* 1.3.x : $axel().load( xml_string | URL ) function to dynamically load XML data into a sub-tree
-* 1.3.x : $axel().serialize function to serialize as XML a sub-tree extracted as a wrapped-set
-* 1.3.x : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
-* 1.3.y : improved [['select' plugin|Select-Plugin]] according to the [[selection requirements|Selection-Requirements]]
+* 1.3.1 : finalization of [[$axel.filter object|Filter-API]] to register and write plugins
+* **1.3.1 beta** : removal of 'string' plugin and legacy code, better demonstration editor
+* 1.3.2 : removal of flow features
+* 1.3.? : implement full [[life cycle events|The-'event'-filter]]
+* 1.3.? : $axel().load( xml_string | URL ) function to dynamically load XML data into a sub-tree
+* 1.3.? : $axel().serialize function to serialize as XML a sub-tree extracted as a wrapped-set
+* 1.3.? : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
+* 1.3.? : improved [['select' plugin|Select-Plugin]] according to the [[selection requirements|Selection-Requirements]]
 * 1.3.y : operational [['autocomplete' filter|Autocomplete]] and [['prefill' filter|Prefill]] according to the [[selection requirements|Selection-Requirements]]  
 
 ### Proposals
@@ -20,7 +22,6 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 * better [['photo'|Better-Photo]] upload plugin
 * better [[repeater|Better-Repeat]] 
 * 'hidden' filter to hide a field, 'constant' plugin to output constant data, both allow to implement hidden fields as in HTML forms
-* removal of "string" plugin code and usage in test templates
 * removal of "flow" feature (see [[deprecated features|Deprecated-Features]])
 * [[JSON-Adapter]] to use JSON data to feed templates instead of XML
 * [[JSON-Components]] support an alternative JSON syntax to declare XTiger components
