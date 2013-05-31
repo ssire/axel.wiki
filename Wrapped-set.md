@@ -43,19 +43,19 @@ List of options :
 * `bundlesPath` : path to the AXEL bundles path
 * `tabGroupNavigation` (true|false) : enable tab group navigation in editors
 
-#### Single node node-set functions (defaults to the first node in the set)
+#### The `transform` function 
 
-All these functions allow to manipulate an editor object associated with a DOM node (and its descendants), it is the `transform` function that creates it. They all return a wrapped set of the primitive editors into the editor so they can be chained with multiple nodes node-set functions below. In particular **you can use these functions to maintain several editors within a single web page**.
+This is a single node node-set function (the node-set defaults to the first node in the set). It turns a DOM node (and its descendants) into an editor. **You can use the _transform_ function to maintain several editors within a single web page**. It returns an AXEL wrapped set so it can be chained with multiple nodes node-set functions below.
 
 * `transform()` : generates the editor defined (in-place) in the first node in the set, this can be called only once on a given editor  
 * `transform( url )` : loads the XTiger XML template at _url_ then generate the corresponding editor inside the first node in the set (replaces all it's content)
-* `load( source )` : loads the source XML into the editor in the first node in the set; source may be either a string containing XML or the url of an XML document which is downloaded first
-* `xml()` : returns the XML serialization (as an indented string) of the content of the editor in the first node in the set
 
 #### Multiples node node-set functions 
 
 Pre-condition: the node set MUST cover at least partially an editor
 
+* `load( source )` : loads the source XML into the wrapped set; source may be either a string containing XML or the url of an XML document which is downloaded first; note that the source MUST represent a valid XML tree, currently the root tag name has no importance (ultimately it should match the document root node in the case the wrapped set is a single node transformed with _transform_)
+* `xml()` : returns the XML serialization (as an indented string) of the wrapped set, currently the root tag name is _data_ (ultimately it should match the document root node  in the case the wrapped set is a single node transformed with _transform_)
 * `length()` : returns the size of the wrapped set (number of wrapped primitive editors)
 * `get( rank )` : returns the primitive editor at _rank_ index (starting from 0) in the wrapped set
 * `clear( boolean )` : resets all primitive editors to their default content value; set their state to _unset_ if they are optional and optional boolean parameter is true
