@@ -31,6 +31,9 @@ Javascript Console :
 
 ### Done (AXEL 1.3.2)
 
+* `$axel( selector )` : defines an AXEL wrapped set
+* `$axel( selector, boolean )` : defines an AXEL wrapped set, if _boolean_ is true the wrapped set will also include the unset optional repeated slices (i.e. when minOccurs is 0 in a repeat and it's current number of active slices is 0)
+
 #### Global settings
 
 * `$axel.setup( hash )` : defines general settings (option, value) pairs
@@ -57,11 +60,18 @@ Pre-condition: the node set MUST cover at least partially an editor
 * `get( rank )` : returns the primitive editor at _rank_ index (starting from 0) in the wrapped set
 * `clear( boolean )` : resets all primitive editors to their default content value; set their state to _unset_ if they are optional and optional boolean parameter is true
 * `text()` : returns the concatenation of text content of all primitive editors in the set
+* `values()` : returns an array containing the individual text content of all primitive editors into the set
+* `configure( option, value )` : sets a value for the given option of all the primitive editors into the set
+* `update( data )` : sets the content of all the primitive editors into the set to data, pre-condition: only compatible with primitive editors implementing a function _update_
+* `apply( func, boolean )` : applies function _func_ to every primitive editor (or primitive editor handle if _boolean_ is set to true) in the set, the primitive editor (or primitive editor handler) is passed as the unique parameter to the function (FIXME: rename it _each_ ?) 
 
-### To be done
+### In progress
 
-An `event` filter that triggers some events related to the plugin life cycle as DOM generated events. The most obvious event is `axel-updated` each time the end user has edited the plugin data content.
+You can set an `event` filter on a plugin to trigger some events related to the plugin life cycle as DOM generated events. One such event is `axel-updated` each time the end user has edited the plugin data content. This can be used to subscribe to primitive editor life cycle events.
 
+* `bind( name, handler )` : binds an event handler to a _name_ event (e.g. `axel-update`)
+
+Note: currently you can directly user jQuery's bind function to subscribe to the handle or to a handle's ancestor of the primitive editor you want to listen to.
 
 ## Applications
 
