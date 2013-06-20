@@ -2,13 +2,21 @@
 
 See the [[analysis of selection requirements|Selection-Requirements]] when no other page is specified.
 
-### "model" parameter
+### Other ComboBox integration
 
-Load data from external URL (see [[Option-list-format]]) discussion).
+_NOTE: we have started to experiment this with the "choice" plugin in AXEL-FORMS_
 
-Could be based on a [[prefill device|Prefill]] to share code with the 'prefill' filter.
+Many jQuery / Bootstrap / etc. plugins for various ComboBox.
 
-### "appearance", "cardinality" and "layout" parameters
+Each could be integrated as a filter (e.g. `filter=select2`)
+
+Candidates :
+
+* bootstrap-select
+* select2
+* chosen
+
+### XForms equivalent of "appearance", "cardinality" and "layout" parameters
 
 * `appearance=native|compact|full`
 * `cardinality=single|multiple`
@@ -22,11 +30,22 @@ Filter list of options (single keyboard key).
 
 ### "xvalue" and "xlabel" parameters
 
-Customize serialization format.
+Customize serialization format:
 
-By defaut `xvalue=#text;xlabel=-`.
+* `xvalue` parameter to define where to send the value of the option(s)
+* `xlabel` parameter to define where to send the label of the option(s)
+
+By defaut `xvalue=#text` and `xlabel` is undefined which means serialize the option value to text and forget the option label.
 
 Note: this parameters may be used with the 'link' plugin and with 'autocomplete' and 'prefill' filters, share code at the mixin level if possible with flags passed to _$axel.plugin|filter.register_.
+
+### "model" parameter
+
+_NOTE: this is less a priority since it is also feasible to dynamically generate parts of the XTiger XML template using any templating system and fill values and i18n attributes up to 65KB of text which is fair enough for most list of options_
+
+Load data from external URL (see [[Option-list-format]]) discussion).
+
+Could be based on a [[prefill device|Prefill]] to share code with the 'prefill' filter.
 
 
 
