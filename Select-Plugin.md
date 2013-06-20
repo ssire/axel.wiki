@@ -12,9 +12,18 @@ Each could be integrated as a filter (e.g. `filter=select2`)
 
 Candidates :
 
-* bootstrap-select
-* select2
-* chosen
+* [bootstrap-select](https://github.com/silviomoreto/bootstrap-select)
+* [select2](http://ivaynberg.github.io/select2/)
+* [chosen](http://harvesthq.github.io/chosen/)
+* [jquery multiple select](http://wenzhixin.net.cn/p/multiple-select/)
+
+Requested features :
+
+* typeahead for large data set
+* accessibility (at least compatible with keyboard selection and tab navigation)
+* single option or multiple options selection
+* multiple selections at once (once the popup opened it should be possible to select/unselect several options)
+* empty selection with placeholder (possibility to have a state w/o any selection)
 
 ### XForms equivalent of "appearance", "cardinality" and "layout" parameters
 
