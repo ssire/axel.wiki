@@ -24,9 +24,9 @@ Candidates :
 
 `multiple` cardinality to be composed with _xlabel_ and _xvalue_ parameters.
 
-### "keyacceleration" parameter
+### "typeahead" parameter
 
-Filter list of options (single keyboard key).
+Filter list of options with keyboard input for long lists of options
 
 ### "xvalue" and "xlabel" parameters
 
