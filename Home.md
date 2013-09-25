@@ -8,10 +8,9 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 * 1.3.1 : finalization of [[$axel.filter object|Filter-API]] to register and write plugins
 * 1.3.2 beta : removal of 'string' plugin and legacy code, better demonstration editor
 * **1.3.2** : removal of flow features, $axel().transform( [URL] ) for 1 line editor generation, $axel().load( xml_string | URL ) function to dynamically (re)load XML data into a sub-tree, $axel().xml() function to serialize as XML a sub-tree extracted as a wrapped-set
-* 1.3.? : implement full [[life cycle events|The-'event'-filter]]
+* 1.3.3 : implement full [[life cycle events|The-'event'-filter]]
 * 1.3.? : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
-* 1.3.? : improved [['select' plugin|Select-Plugin]] according to the [[selection requirements|Selection-Requirements]]
-* 1.3.y : operational [['autocomplete' filter|Autocomplete]] and [['prefill' filter|Prefill]] according to the [[selection requirements|Selection-Requirements]]  
+* ? : integration of AXEL-FORMS with AXEL to maintain a single project
 
 ### Proposals
 
@@ -25,6 +24,8 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 * [[JSON-Components]] support an alternative JSON syntax to declare XTiger components
 * support `<xt:import src="url"/>` tag to import XTiger libraries as per the original [XTiger specification](http://www.w3.org/Amaya/Templates/XTiger-spec.html#L1373)
 * support `<xt:model id="name">` to embed XML data islands directly within the page, one island could be use to initialize the template with data (to avoid a separate HTTP request) other islands could be use to initialize some selection lists (as an extension we could support `<xt:model id="name" src="url"/>` to group external dependencies at the top of a template)
+* improved [['select' plugin|Select-Plugin]] according to the [[selection requirements|Selection-Requirements]]
+* [['autocomplete' filter|Autocomplete]] and [['prefill' filter|Prefill]] according to the [[selection requirements|Selection-Requirements]]  
 
 ### Related Projects
 
