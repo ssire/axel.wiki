@@ -8,7 +8,7 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 * 1.3.1 : finalization of [[$axel.filter object|Filter-API]] to register and write plugins
 * 1.3.2 beta : removal of 'string' plugin and legacy code, better demonstration editor
 * **1.3.2** : removal of flow features, $axel().transform( [URL] ) for 1 line editor generation, $axel().load( xml_string | URL ) function to dynamically (re)load XML data into a sub-tree, $axel().xml() function to serialize as XML a sub-tree extracted as a wrapped-set
-* 1.3.3 : implement full [[life cycle events|The-'event'-filter]]
+* 1.3.3 : implement full [[life cycle events|AXEL-Life-Cycle-Events]]
 * 1.3.? : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
 * ? : integration of AXEL-FORMS with AXEL to maintain a single project
 
@@ -58,7 +58,7 @@ Try the [demonstration editor](http://ssire.github.com/axel/editor/editor.xhtml)
 * 'autocomplete' : turns input field into auto-complete field
 * 'image' : interprets input as an image URL
 * 'video' : interprets input as a YouTube video URL
-* [['event'|The-'event'-filter]] : trigger editing life cycle events to attach Javascript callbacks
+* [['event'|AXEL-Life-Cycle-Events]] : trigger editing life cycle events to attach Javascript callbacks
 
 ### Bindings or Commands
 
