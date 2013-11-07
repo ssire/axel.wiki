@@ -9,8 +9,8 @@ AXEL is a Javascript library that turns document templates into XML authoring ap
 * 1.3.2 beta : removal of 'string' plugin and legacy code, better demonstration editor
 * **1.3.2** : removal of flow features, $axel().transform( [URL] ) for 1 line editor generation, $axel().load( xml_string | URL ) function to dynamically (re)load XML data into a sub-tree, $axel().xml() function to serialize as XML a sub-tree extracted as a wrapped-set
 * 1.3.3 : implement full [[life cycle events|AXEL-Life-Cycle-Events]]
-* 1.3.? : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
-* ? : integration of AXEL-FORMS with AXEL to maintain a single project
+* 1.3.4 : [[Detachable-Menu]] visualization variant to render complex types inclusion by xt:use
+* 2.0 : integration of AXEL-FORMS with AXEL to maintain a single project
 
 ### Proposals
 
