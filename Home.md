@@ -46,7 +46,7 @@ Try the [demonstration editor](http://ssire.github.com/axel/editor/editor.xhtml)
 * 'content' : browser's native text entry field [see [[commit|https://github.com/ssire/axel/commit/7c8c6543f8455ef14979663e86aafc982f4feb4a]]]
 * 'select' : selection list 1 among n
 * 'photo' : photo upload dialog
-* 'file' : file (currently PDF) upload dialog [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
+* [['file'|The-'file'-plugin]] : file upload dialog [see [[commit|https://github.com/ssire/axel/commit/2a00a329dda3b35c67bab66e25fca2c148970208]] and [[commit|https://github.com/ssire/axel/commit/baadbf9afb7bb1b3400e0fae508025b74cfae03c]]]
 * 'choice', 'input' : see [AXEL-FORMS](https://github.com/ssire/axel-forms/wiki)
 
 ### Filters (`param="filter=name"`)
