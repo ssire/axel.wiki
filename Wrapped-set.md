@@ -50,6 +50,13 @@ This is a single node node-set function (the node-set defaults to the first node
 * `transform()` : generates the editor defined (in-place) in the first node in the set, this can be called only once on a given editor  
 * `transform( url )` : loads the XTiger XML template at _url_ then generate the corresponding editor inside the first node in the set (replaces all it's content)
 
+The `transform` function call will terminate by triggering a non bubbling event both on the editor's host (first wrapped set element holding an editor) and on the document object (_using jQuery triggerHandler_) : 
+
+* `'axel-editor-ready'` event in case of successful transformation
+* `'axel-transform-error'` event in case of failure 
+
+You can use these events for instance to enable / disable command buttons while generating an editor. Note that by default errors are reported to the user by means of an alert function call. This is the default behavior of the `$axel.error` function which can be overloaded (see `core/wrapper.js` line 65).
+
 #### Multiples node node-set functions 
 
 Pre-condition: the node set MUST cover at least partially an editor
@@ -64,6 +71,13 @@ Pre-condition: the node set MUST cover at least partially an editor
 * `configure( option, value )` : sets a value for the given option of all the primitive editors into the set
 * `update( data )` : sets the content of all the primitive editors into the set to data, pre-condition: only compatible with primitive editors implementing a function _update_
 * `apply( func, boolean )` : applies function _func_ to every primitive editor (or primitive editor handle if _boolean_ is set to true) in the set, the primitive editor (or primitive editor handler) is passed as the unique parameter to the function (FIXME: rename it _each_ ?) 
+
+The `load` function call will terminate by triggering a non bubbling event both on the editor's host (first wrapped set element holding an editor) and on the document object (_using jQuery triggerHandler_) : 
+
+* `'axel-content-ready'` event in case of successful load
+* `'axel-load-error'` event in case of failure (at that moment only in _devel_ branch)
+
+You can use these events for instance to enable / disable command buttons while loading content inside an editor. Note that by default errors are reported to the user by means of an alert function call. This is the default behavior of the `$axel.error` function which can be overloaded (see `core/wrapper.js` line 65).
 
 ### In progress
 
@@ -80,5 +94,4 @@ Note: currently you can directly user jQuery's bind function to subscribe to the
 * create some dependencies between two input fields (for instance one field accepts only values greater than the previous one and reciprocally)
 
 * dynamically compute a sum of values in a repeated row and displays that sum somewhere else
-
 
