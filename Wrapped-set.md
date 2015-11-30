@@ -75,7 +75,7 @@ Pre-condition: the node set MUST cover at least partially an editor
 The `load` function call will terminate by triggering a non bubbling event both on the editor's host (first wrapped set element holding an editor) and on the document object (_using jQuery triggerHandler_) : 
 
 * `'axel-content-ready'` event in case of successful load
-* `'axel-load-error'` event in case of failure (at that moment only in _devel_ branch)
+* `'axel-load-error'` event in case of failure (to be implemented in asynch milestone)
 
 You can use these events for instance to enable / disable command buttons while loading content inside an editor. Note that by default errors are reported to the user by means of an alert function call. This is the default behavior of the `$axel.error` function which can be overloaded (see `core/wrapper.js` line 65).
 
